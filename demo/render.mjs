@@ -3,7 +3,7 @@ import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 
 const ROOT = 'C:/Users/MR/fabgate';
-const OUT = path.join(ROOT, 'demo/out/video6');
+const OUT = path.join(ROOT, 'demo/out/video7');
 const FRAMES = path.join(ROOT, 'demo/out/frames');
 const EDGE = 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe';
 
@@ -123,7 +123,7 @@ for (const s of slides) {
 
   const res = spawnSync(EDGE, [
     '--headless', '--disable-gpu', '--hide-scrollbars',
-    '--window-size=1280,720',
+    '--window-size=1280,720', '--force-device-scale-factor=2',
     `--screenshot=${pngFile}`,
     `file:///${htmlFile.replace(/\\/g, '/')}`
   ], { encoding: 'utf8', windowsHide: true });
