@@ -45,3 +45,17 @@
 
 - 建立公开仓库并推送首批提交。
 - 本机网络受限：`api.github.com` 不可达，仓库推送需要 `http.sslBackend=schannel`。
+
+### 网络环境排查（可复现记录）
+
+现象：`gh` 无法登录，`git push` 报 TLS 证书链或超时。
+
+排查结论：
+
+1. 本机装有 Watt Toolkit，它把 `github.com` 等域名写进 hosts 指向 `127.0.0.1`，由本地加速器反向代理。加速器只覆盖部分域名，`api.github.com` 不在其中，因此 `gh` 直接不可用。
+2. 该工具运行期间会**反复重写 hosts**，手动修改会被覆盖。
+3. 直连真实 IP 可用：`github.com` → `140.82.113.4`、`api.github.com` → `140.82.113.5`。
+4. Git 默认 OpenSSL 后端无法验证加速器的本地证书链，改用 `http.sslBackend=schannel`（走 Windows 证书存储）后可正常推送。
+
+处理方式：退出该加速工具，将上述真实 IP 写入 hosts 首位，DNS 刷新后恢复。若该工具开机自启，每次启动后都会重新破坏 hosts，需要在工具内关闭 GitHub 加速项。
+
