@@ -8,8 +8,8 @@
     #s06-side { position: absolute; left: 1180px; top: 300px; width: 620px; }
     #s06-item { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 30px; }
     #s06-num { font-family: var(--mono); font-size: 20px; color: var(--acc); padding-top: 6px; }
-    #s06-side .tx { font-size: 28px; line-height: 1.6; color: #b9c8dc; }
-    #s06-side .tx b { color: #eef3fa; font-weight: 700; }
+    #s06-side .tx { font-size: 28px; line-height: 1.6; color: #4A4741; }
+    #s06-side .tx b { color: #141413; font-weight: 700; }
   </style>
   <div id="root" data-composition-id="s06" data-width="1920" data-height="1080">
     <div id="s06-head" class="stage">
@@ -27,7 +27,8 @@
       <span id="s06-l7" class="ln"> </span>
       <span id="s06-l8" class="ln cmt">// 建 PCB 并放置</span>
       <span id="s06-l9" class="ln"><span class="key">await</span> eda.dmt_Pcb.<span class="str">createPcb</span>();</span>
-      <span id="s06-l10" class="ln"><span class="key">await</span> eda.pcb_PrimitiveComponent.<span class="str">create</span>(ref, <span class="num">1</span>, x, y, <span class="num">90</span>, <span class="key">false</span>);</span>
+      <span id="s06-l10" class="ln"><span class="key">await</span> eda.pcb_PrimitiveComponent.<span class="str">create</span>(</span>
+      <span id="s06-l11" class="ln">  ref, <span class="num">1</span>, x, y, <span class="num">90</span>, <span class="key">false</span>);</span>
     </div>
     <div id="s06-side">
       <div id="s06-i1" class="rowline">

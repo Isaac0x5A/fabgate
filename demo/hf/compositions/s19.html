@@ -3,31 +3,31 @@
     #root { position: absolute; inset: 0; }
     #s19-left { position: absolute; left: 132px; top: 256px; width: 760px; }
     #s19-h { margin: 20px 0 26px; font-size: 62px; line-height: 1.24; }
-    #s19-h em { font-style: normal; color: #ffab4d; }
+    #s19-h em { font-style: normal; color: #B45309; }
     #s19-rule { width: 0; margin-bottom: 28px; }
     #s19-why { margin-top: 40px; }
     #s19-why .w { display: flex; gap: 14px; margin-bottom: 20px; align-items: baseline; }
-    #s19-why .x { font-family: var(--mono); font-size: 20px; color: #ff8f89; }
-    #s19-why .t { font-size: 28px; color: #b9c8dc; }
+    #s19-why .x { font-family: var(--mono); font-size: 20px; color: #C0392B; }
+    #s19-why .t { font-size: 28px; color: #4A4741; }
     #s19-card {
       position: absolute; left: 1010px; top: 214px; width: 780px; height: 620px;
-      border-radius: 20px; border: 1px solid rgba(255,171,77,0.34);
-      background: radial-gradient(ellipse at 50% 40%, rgba(60,36,12,0.55), rgba(8,10,16,0.9));
+      border-radius: 20px; border: 1px solid rgba(180,83,9,0.34);
+      background: radial-gradient(ellipse at 50% 40%, #fffcf7 0%, #fff2e2 100%);
       padding: 36px 40px;
     }
-    #s19-card .ch { font-family: var(--mono); font-size: 18px; letter-spacing: 0.2em; color: #b39468; }
-    #s19-card .cn { font-size: 30px; font-weight: 700; margin-top: 12px; color: #ffd9a8; }
+    #s19-card .ch { font-family: var(--mono); font-size: 18px; letter-spacing: 0.2em; color: #8a867d; }
+    #s19-card .cn { font-size: 30px; font-weight: 700; margin-top: 12px; color: #8A4B12; }
     #s19-die { position: absolute; left: 50%; top: 300px; transform: translate(-50%, -50%); }
     #s19-die svg { display: block; }
     #s19-deg {
       position: absolute; left: 40px; bottom: 40px; font-family: var(--mono); font-size: 58px;
-      font-weight: 700; color: #ffab4d;
+      font-weight: 700; color: #B45309;
     }
     #s19-expect {
       position: absolute; right: 40px; bottom: 46px; text-align: right;
-      font-family: var(--mono); font-size: 20px; line-height: 1.7; color: #9fb2c8;
+      font-family: var(--mono); font-size: 20px; line-height: 1.7; color: #5C5952;
     }
-    #s19-expect b { color: #8fd6a8; font-weight: 400; }
+    #s19-expect b { color: #2F6F4F; font-weight: 400; }
   </style>
   <div id="root" data-composition-id="s19" data-width="1920" data-height="1080">
     <div id="s19-left" class="stage">
@@ -46,12 +46,12 @@
       <div class="cn">极性元件角度可疑</div>
       <div id="s19-die">
         <svg width="240" height="240" viewBox="0 0 240 240">
-          <circle cx="120" cy="120" r="104" fill="none" stroke="rgba(255,171,77,0.3)" stroke-width="2" stroke-dasharray="6 10" />
+          <circle cx="120" cy="120" r="104" fill="none" stroke="rgba(180,83,9,0.3)" stroke-width="2" stroke-dasharray="6 10" />
           <g id="s19-rotor" transform="rotate(0 120 120)">
-            <polygon points="70,120 150,86 150,154" fill="#ffab4d" opacity="0.92" />
-            <line x1="152" y1="84" x2="152" y2="156" stroke="#ffab4d" stroke-width="7" stroke-linecap="round" />
-            <line x1="96" y1="60" x2="96" y2="30" stroke="#8fd6a8" stroke-width="4" stroke-linecap="round" />
-            <line x1="144" y1="60" x2="144" y2="30" stroke="#8fd6a8" stroke-width="4" stroke-linecap="round" />
+            <polygon points="70,120 150,86 150,154" fill="#B45309" opacity="0.92" />
+            <line x1="152" y1="84" x2="152" y2="156" stroke="#B45309" stroke-width="7" stroke-linecap="round" />
+            <line x1="96" y1="60" x2="96" y2="30" stroke="#2F6F4F" stroke-width="4" stroke-linecap="round" />
+            <line x1="144" y1="60" x2="144" y2="30" stroke="#2F6F4F" stroke-width="4" stroke-linecap="round" />
           </g>
           <circle cx="120" cy="120" r="4" fill="rgba(255,255,255,0.5)" />
         </svg>
@@ -88,7 +88,7 @@
     tl.to("#s19-c3", { opacity: 0, duration: 0.22 }, 9.58);
     tl.fromTo("#s19-c4", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 9.90);
     tl.to("#s19-c4", { opacity: 0, duration: 0.22 }, 13.38);
-    tl.fromTo("#s19-card", { boxShadow: "0 0 0 rgba(255,171,77,0)" }, { boxShadow: "0 0 46px rgba(255,171,77,0.22)", duration: 1.6, ease: "sine.inOut" }, 11.2);
+    tl.fromTo("#s19-card", { boxShadow: "0 0 0 rgba(180,83,9,0)" }, { boxShadow: "0 0 46px rgba(180,83,9,0.22)", duration: 1.6, ease: "sine.inOut" }, 11.2);
     window.__timelines["s19"] = tl;
   </script>
 </template>

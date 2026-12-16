@@ -12,17 +12,17 @@
     #s01-shot {
       position: absolute; right: 96px; top: 300px; width: 700px; height: 440px;
       overflow: hidden; border-radius: 16px; border: 1px solid var(--line);
-      box-shadow: 0 40px 120px rgba(0,0,0,0.7);
+      box-shadow: 0 40px 120px rgba(0,0,0,0.06);
     }
     #s01-shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
     #s01-shot-veil {
       position: absolute; inset: 0;
-      background: linear-gradient(180deg, rgba(5,7,12,0.15) 0%, rgba(5,7,12,0) 40%, rgba(5,7,12,0.55) 100%);
+      background: linear-gradient(180deg, rgba(250,249,246,0.15) 0%, rgba(250,249,246,0) 40%, rgba(250,249,246,0.55) 100%);
     }
     #s01-scan {
       position: absolute; left: 0; right: 0; height: 2px; top: 0;
-      background: linear-gradient(90deg, transparent, rgba(120,190,255,0.85), transparent);
-      box-shadow: 0 0 24px rgba(90,170,255,0.8);
+      background: linear-gradient(90deg, transparent, rgba(201,100,66,0.85), transparent);
+      box-shadow: 0 0 24px rgba(201,100,66,0.8);
     }
   </style>
   <div id="root" data-composition-id="s01" data-width="1920" data-height="1080">
@@ -36,7 +36,7 @@
     </div>
     <div id="s01-shot" data-layout-allow-overflow="true">
       <img id="s01-img" src="assets/img/board-pcb.png" alt="555 breath LED board" />
-      <div id="s01-shot-veil"></div>
+      
       <div id="s01-scan"></div>
     </div>
     <div id="s01-idx" class="idx" data-layout-ignore="true">01 / 20</div>
