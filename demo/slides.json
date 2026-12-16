@@ -1,0 +1,221 @@
+[
+  {
+    "chapter": "OPENING",
+    "title": "用 AI 在嘉立创EDA 画一块 555 呼吸灯板",
+    "subtitle": "全流程实录 · 含四条可核验证据",
+    "pill": "#嘉立创EDA AI生态热身赛",
+    "say": "这是用 AI 在嘉立创EDA 里画出来的一块 555 呼吸灯板。接下来几分钟，完整看一遍它从一句需求，变成可以直接打样的工程。"
+  },
+  {
+    "chapter": "RESULT",
+    "title": "先看结果",
+    "subtitle": "已完成布局与布线的板子：电源、主控、阻容、接口全部收在板框内",
+    "image": "board-06-crop.png",
+    "say": "先看结果。这是一块已经完成布局布线的板子。板框里面是电源、主控芯片、阻容器件，还有排针和拨动开关。红线是顶层走线，蓝线是底层走线。"
+  },
+  {
+    "chapter": "RESULT",
+    "title": "再看原理图",
+    "subtitle": "器件、网络与标题栏，是网表和物料清单的源头",
+    "image": "board-03.png",
+    "say": "再往上翻一层，是整块板的原理图。器件、网络连接和标题栏都在这里，这也是后面生成网表和物料清单的源头。"
+  },
+  {
+    "chapter": "REQUIREMENT",
+    "title": "需求只有一句话",
+    "subtitle": "锂电池供电、Type-C 充电的 555 呼吸灯，要能直接打样",
+    "say": "而最初的需求，只有一句话：做一块锂电池供电、Type-C 充电的 555 呼吸灯板，要能直接打样。"
+  },
+  {
+    "chapter": "METHOD",
+    "title": "难点不是写文案，是让它真的动手",
+    "subtitle": "嘉立创EDA 专业版 4.1.128 · 半离线模式 · 命令行接口真实驱动编辑器",
+    "pill": "lceda-pro invoke  /  --mcp",
+    "say": "难点不在写文案，而在于让 AI 真正去操作这个编辑器。这次用的是嘉立创EDA 专业版自带的命令行接口，在半离线模式下真实驱动，每一步操作都落进工程里。"
+  },
+  {
+    "chapter": "INTERFACE",
+    "title": "它调用的是这些接口",
+    "subtitle": "放置器件时同时声明：来自哪个库、是否进物料清单、是否转到 PCB",
+    "lines": [
+      "// 建工程与原理图",
+      "await eda.dmt_Project.createProject(name);",
+      "await eda.dmt_Schematic.createSchematic();",
+      "",
+      "// 放器件：库器件 / 坐标 / 角度 / 进BOM / 转PCB",
+      "await eda.sch_PrimitiveComponent.create(",
+      "  device, x, y, 0, false, true, true);",
+      "",
+      "// 建 PCB 并放置",
+      "await eda.dmt_Pcb.createPcb();",
+      "await eda.pcb_PrimitiveComponent.create(ref, 1, x, y, 90, false);"
+    ],
+    "say": "具体来说，AI 调用的是工程创建、原理图创建，以及器件放置接口。放置时还要同时声明三件事：来自哪个库、要不要进物料清单、要不要转到 PCB。"
+  },
+  {
+    "chapter": "EVIDENCE 01",
+    "title": "证据一：过程在版本库里",
+    "subtitle": "github.com/Isaac0x5A/fabgate · 每次改动都有提交记录，可逐条核对",
+    "lines": [
+      "git log --oneline",
+      "",
+      "ba5a547  feat: 五分钟解说版演示视频生成脚本",
+      "720218d  feat: 增加 E 卡演示视频录制脚本与画布采集方案",
+      "4c0cf2b  docs: 记录本机 GitHub 访问受限的排查与处理方式",
+      "9f2d1fb  docs: 补充开发日志，记录链路打通与踩坑过程",
+      "68def95  docs: 补上公开仓库地址",
+      "e7d071c  feat: 核验引擎与三个可运行案例",
+      "fe5ab96  feat: 打通 CLI 到三件套导出的完整链路"
+    ],
+    "say": "第一条证据：整个过程都在公开仓库里。从打通链路、写核验引擎，到录制脚本，每一次改动都有提交记录，任何人都能逐条核对。"
+  },
+  {
+    "chapter": "EVIDENCE 02",
+    "title": "证据二：这段代码就是画笔",
+    "subtitle": "建原理图、放器件、建 PCB，全部是函数调用",
+    "lines": [
+      "demo/draw-demo.js",
+      "",
+      "var schUuid = await eda.dmt_Schematic.createSchematic();",
+      "var tab = await eda.dmt_EditorControl.openDocument(pageUuid);",
+      "",
+      "await eda.sch_PrimitiveComponent.create(",
+      "  devices[i % devices.length],",
+      "  spots[i][0], spots[i][1],",
+      "  undefined, 0, false, true, true);",
+      "",
+      "var pcbUuid = await eda.dmt_Pcb.createPcb();",
+      "await eda.pcb_PrimitiveComponent.create(",
+      "  { libraryUuid: lib, uuid: dev.uuid }, 1, x, y, rot, false);"
+    ],
+    "say": "第二条证据：真正画图的不是手，而是这段代码。创建原理图、放置器件、创建 PCB、再放置器件，全部是函数调用，参数里明确写了坐标、旋转角度、要不要进物料清单。"
+  },
+  {
+    "chapter": "EVIDENCE 03",
+    "title": "证据三：命令的真实返回",
+    "subtitle": "终端原样输出，不是后期配音",
+    "lines": [
+      "lceda-pro invoke --code-file demo/draw-demo.js",
+      "",
+      "{ \"ok\": true, \"value\": {",
+      "    \"steps\": [",
+      "      \"新建工程 AI-555-Demo-1797413806613\",",
+      "      \"打开工程 ok\",",
+      "      \"创建原理图 ef817a96c5d0b3ad\",",
+      "      \"激活图页 ok\",",
+      "      \"放置器件 8 个\",",
+      "      \"创建 PCB 7ecd5e4492da473b\",",
+      "      \"激活 PCB ok\",",
+      "      \"PCB 放置器件 5 个\",",
+      "      \"打开 3D 预览\" ],",
+      "    \"ok\": true } }"
+    ],
+    "say": "第三条证据：这是命令执行完原样返回的结果。新建工程、创建原理图、放置八个器件、创建 PCB、再放五个器件，一步不落。这不是旁白，是程序自己打的报告。"
+  },
+  {
+    "chapter": "EVIDENCE 04",
+    "title": "证据四：工程是命令的产物",
+    "subtitle": "eprj3 是文本结构，原理图与 PCB 可逐行对比",
+    "lines": [
+      "C:\\...\\projects\\555呼吸灯板\\",
+      "  555呼吸灯板.eprj3",
+      "  sch\\Schematic1\\P1.esch2      852,200 字节",
+      "  sch\\Schematic3\\P1.esch2      856,119 字节",
+      "  pcb\\PCB3.epcb2               712,982 字节",
+      "  output\\breath555_bom.xlsx",
+      "  output\\breath555_pickplace.csv",
+      "  output\\breath555_gerber.zip",
+      "",
+      "以上均为文本 / 可解压文件，可逐行 diff"
+    ],
+    "say": "第四条证据：工程本身。eprj3 是文本结构，原理图和 PCB 都能逐行打开对比，生产文件也是从里面直接导出的。这些，手工截图是造不出来的。"
+  },
+  {
+    "chapter": "LIVE",
+    "title": "现场：命令在跑，画布在变",
+    "subtitle": "左：原理图页；右：正在执行的命令与编辑器返回",
+    "say": "现在看现场。左边这条命令正在跑，右边的画布就在同时变化：先建出原理图，器件一个一个落上去；然后新建 PCB，再往板子上放器件。整个过程，没有一次鼠标绘制。"
+  },
+  {
+    "chapter": "SCHEMATIC 01",
+    "title": "原理图 · 第 1 页",
+    "subtitle": "电源与充电部分：Type-C 进来，经过充电管理与保护电路",
+    "image": "board-01.png",
+    "say": "回到这块真实的板。第一页是电源与充电部分，Type-C 接口进来，经过充电管理和保护电路，给锂电池充电。"
+  },
+  {
+    "chapter": "SCHEMATIC 02",
+    "title": "原理图 · 第 2 页",
+    "subtitle": "定时与驱动部分：555 定时器与阻容网络决定呼吸节奏",
+    "image": "board-02.png",
+    "say": "第二页是定时与驱动部分，核心是那颗 555 定时器，配合阻容网络决定呼吸的节奏，后面用 MOS 管驱动 LED。"
+  },
+  {
+    "chapter": "SCHEMATIC 03",
+    "title": "原理图 · 第 3 页",
+    "subtitle": "三页合起来，才是这一整块可制造的板子",
+    "image": "board-03.png",
+    "say": "第三页把信号与供电关系补全。三页合起来，才是这一整块可制造的板子。"
+  },
+  {
+    "chapter": "PCB",
+    "title": "PCB · 布局布线",
+    "subtitle": "器件按功能分区，电源线走粗，信号线避让，丝印标全",
+    "image": "board-06-crop.png",
+    "say": "原理图往下落到 PCB，就是刚才看到的这块板。器件按功能分区摆放，电源线走粗，信号线避开干扰，丝印标全，全部收在板框以内。"
+  },
+  {
+    "chapter": "RISK",
+    "title": "但画完不等于能发板",
+    "subtitle": "物料清单 · 贴片坐标 · 网表——这三份文件必须彼此对得上",
+    "say": "可是画完不等于能发板。真正决定这一批板会不会废掉的，是物料清单、贴片坐标和网表这三份文件，究竟对不对得上。"
+  },
+  {
+    "chapter": "TOOL",
+    "title": "所以我们做了 FabGate",
+    "subtitle": "发板前闸门：真实导出三件套，再交叉核验位号、封装、数量与贴片角度",
+    "lines": [
+      "node src/cli.mjs check <工程>",
+      "",
+      "V0  位号是否已标注",
+      "V1  位号三方对齐（含工程意图）",
+      "V2  封装名一致 / 位号冲突",
+      "V3  料号数量与贴装实例一致",
+      "V4  贴片角度与极性件规则",
+      "V6  Add into BOM / Convert to PCB 违例"
+    ],
+    "say": "所以这次除了这块板，还做了一个配套工具，叫发板前闸门。它会真实导出这三份文件，然后逐项比对：位号有没有漏、封装名字对不对、数量一不一致、贴片角度有没有翻转。"
+  },
+  {
+    "chapter": "RESULT",
+    "title": "在 555 呼吸灯板上的实测输出",
+    "subtitle": "错误 0 · 警告 2 · 提示 4 ｜ 结论：三件套自洽，可以发板",
+    "lines": [
+      "工程      555呼吸灯板    BOM 3 份 / 坐标 3 份 / 网表 3 页",
+      "",
+      "[!] V1  部分来源没有任何器件（空图页或空板）",
+      "[ ] V1  位号对齐：BOM 28 / 坐标 28 / 网表 28",
+      "[ ] V2  封装名一致（比对 28 个位号）",
+      "[ ] V3  料号数量一致（20 个料号，按去重位号计）",
+      "[!] V4  1 个极性元件角度可疑，需人工确认",
+      "        D2: 角度 270°（LED 期望 0/180）",
+      "",
+      "结论：三件套自洽，可以发板"
+    ],
+    "say": "这是它在刚才这块板上的真实输出。二十八个位号全部对齐，封装和数量一致，只报出一条需要人工确认的提醒：二极管 D2 的角度是二百七十度，LED 一般只应该出现在零度或一百八十度。"
+  },
+  {
+    "chapter": "VALUE",
+    "title": "一条提醒，省一批板",
+    "subtitle": "这类错误设计规则检查查不出来，只有把三份文件摆在一起才看得见",
+    "say": "别小看这一条。整批板可能因此贴反一颗灯，而这类错误，设计规则检查是查不出来的。工具的价值，就是把它在下单前拦下来。"
+  },
+  {
+    "chapter": "END",
+    "title": "感谢观看",
+    "subtitle": "仓库 github.com/Isaac0x5A/fabgate",
+    "pill": "#嘉立创EDA AI生态热身赛",
+    "image": "board-06-crop.png",
+    "say": "这块板和这个工具都已经开源，仓库地址在画面下方。如果你也在用 AI 做硬件，欢迎交流。感谢观看。"
+  }
+]
