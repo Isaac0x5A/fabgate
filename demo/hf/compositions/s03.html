@@ -1,0 +1,43 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .shot img { filter: brightness(0.9) contrast(1.06) saturate(0.92); }
+    #s03-shot { left: 120px; top: 176px; width: 900px; height: 713px; }
+    #s03-right { position: absolute; left: 1112px; top: 322px; width: 690px; }
+    #s03-h { margin: 22px 0 26px; }
+    #s03-rule { width: 0; margin-bottom: 30px; }
+  </style>
+  <div id="root" data-composition-id="s03" data-width="1920" data-height="1080">
+    <div id="s03-shot" class="shot" data-layout-allow-overflow="true">
+      <img id="s03-img" src="assets/img/board-03.png" alt="full schematic" />
+    </div>
+    <div id="s03-right" class="stage">
+      <div id="s03-kicker" class="kicker" data-layout-ignore="true">RESULT · 02</div>
+      <div id="s03-h" class="h2">再看原理图</div>
+      <div id="s03-rule" class="rule" style="width:260px"></div>
+      <div id="s03-lead" class="lead">器件、网络与标题栏都在这里。<br />它是后面生成网表和物料清单的源头。</div>
+    </div>
+    <div id="s03-idx" class="idx" data-layout-ignore="true">03 / 20</div>
+    <div id="s03-cap" class="cap">
+      <div id="s03-c1" class="cue">再往上一层是原理图</div>
+      <div id="s03-c2" class="cue">器件、网络、标题栏都在这</div>
+      <div id="s03-c3" class="cue">它是网表和物料清单的源头</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s03-shot", { opacity: 0, scale: 0.95, x: -30 }, { opacity: 1, scale: 1, x: 0, duration: 1.2, ease: "power3.out" }, 0.2);
+    tl.fromTo("#s03-img", { scale: 1.12, x: 0 }, { scale: 1.0, x: 10, duration: 11.6, ease: "none" }, 0.2);
+    tl.fromTo("#s03-kicker", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.6, ease: "power2.out" }, 0.45);
+    tl.fromTo("#s03-h", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.75);
+    tl.fromTo("#s03-rule", { width: 0, opacity: 0 }, { width: 260, opacity: 1, duration: 0.9, ease: "power2.inOut" }, 1.35);
+    tl.fromTo("#s03-lead", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 1.75);
+    tl.fromTo("#s03-c1", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 0.40);
+    tl.to("#s03-c1", { opacity: 0, duration: 0.22 }, 3.38);
+    tl.fromTo("#s03-c2", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 3.70);
+    tl.to("#s03-c2", { opacity: 0, duration: 0.22 }, 7.38);
+    tl.fromTo("#s03-c3", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 7.70);
+    tl.to("#s03-c3", { opacity: 0, duration: 0.22 }, 11.38);
+    window.__timelines["s03"] = tl;
+  </script>
+</template>

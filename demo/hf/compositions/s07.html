@@ -1,0 +1,70 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s07-head { position: absolute; left: 132px; top: 104px; width: 1300px; }
+    #s07-h { margin-top: 16px; font-size: 54px; }
+    #s07-url { margin-top: 16px; font-family: var(--mono); font-size: 28px; color: #8fb8e8; letter-spacing: 0.02em; }
+    #s07-list { position: absolute; left: 132px; top: 372px; width: 1200px; }
+    #s07-list .row { display: flex; gap: 22px; align-items: baseline; padding: 15px 0; border-bottom: 1px solid rgba(78,161,255,0.09); }
+    #s07-list .hash { font-family: var(--mono); font-size: 22px; color: #5aa2ea; width: 112px; }
+    #s07-list .msg { font-size: 28px; color: #c5d4e8; }
+    #s07-rail { position: absolute; left: 1186px; top: 392px; width: 1px; height: 0; background: linear-gradient(180deg, rgba(78,161,255,0.7), rgba(78,161,255,0.05)); }
+    #s07-side { position: absolute; left: 1252px; top: 392px; width: 540px; }
+    #s07-side .k { font-family: var(--mono); font-size: 20px; color: #8296ad; letter-spacing: 0.2em; margin-bottom: 12px; }
+    #s07-side .v { font-size: 28px; line-height: 1.62; color: #b9c8dc; margin-bottom: 34px; }
+    #s07-side .v b { color: #eef3fa; }
+  </style>
+  <div id="root" data-composition-id="s07" data-width="1920" data-height="1080">
+    <div id="s07-head" class="stage">
+      <div id="s07-kicker" class="kicker" data-layout-ignore="true">EVIDENCE 01</div>
+      <div id="s07-h" class="h2">证据一：过程在版本库里</div>
+      <div id="s07-url">github.com/Isaac0x5A/fabgate</div>
+    </div>
+    <div id="s07-list">
+      <div id="s07-r1" class="row"><span class="hash" data-layout-ignore="true">ba5a547</span><span class="msg">五分钟解说版演示视频生成脚本</span></div>
+      <div id="s07-r2" class="row"><span class="hash" data-layout-ignore="true">720218d</span><span class="msg">增加 E 卡演示视频录制脚本与画布采集方案</span></div>
+      <div id="s07-r3" class="row"><span class="hash" data-layout-ignore="true">4c0cf2b</span><span class="msg">记录本机 GitHub 访问受限的排查与处理方式</span></div>
+      <div id="s07-r4" class="row"><span class="hash" data-layout-ignore="true">9f2d1fb</span><span class="msg">补充开发日志，记录链路打通与踩坑过程</span></div>
+      <div id="s07-r5" class="row"><span class="hash" data-layout-ignore="true">68def95</span><span class="msg">补上公开仓库地址</span></div>
+      <div id="s07-r6" class="row"><span class="hash" data-layout-ignore="true">e7d071c</span><span class="msg">核验引擎与三个可运行案例</span></div>
+      <div id="s07-r7" class="row"><span class="hash" data-layout-ignore="true">fe5ab96</span><span class="msg">打通 CLI 到三件套导出的完整链路</span></div>
+    </div>
+    <div id="s07-rail"></div>
+    <div id="s07-side">
+      <div id="s07-s1">
+        <div class="k" data-layout-ignore="true">提交方式</div>
+        <div class="v">按开发顺序<b>逐次提交</b>，不是最后一次性打包</div>
+      </div>
+      <div id="s07-s2">
+        <div class="k" data-layout-ignore="true">核对方式</div>
+        <div class="v">每条记录都能<b>点开看 diff</b></div>
+      </div>
+    </div>
+    <div id="s07-idx" class="idx" data-layout-ignore="true">07 / 20</div>
+    <div id="s07-cap" class="cap">
+      <div id="s07-c1" class="cue">第一条证据在版本库里</div>
+      <div id="s07-c2" class="cue">从打通链路到录脚本</div>
+      <div id="s07-c3" class="cue">每一步都有提交记录</div>
+      <div id="s07-c4" class="cue">任何人都能逐条核对</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s07-kicker", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.55 }, 0);
+    tl.fromTo("#s07-h", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.25);
+    tl.fromTo("#s07-url", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 0.9);
+    tl.fromTo("#s07-list .row", { opacity: 0, x: -26 }, { opacity: 1, x: 0, duration: 0.4, stagger: 0.34, ease: "power2.out" }, 1.4);
+    tl.fromTo("#s07-rail", { height: 0 }, { height: 470, duration: 2.4, ease: "power2.out" }, 2.0);
+    tl.fromTo("#s07-s1", { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.6 }, 7.2);
+    tl.fromTo("#s07-s2", { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.6 }, 9.6);
+    tl.fromTo("#s07-c1", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 0.30);
+    tl.to("#s07-c1", { opacity: 0, duration: 0.22 }, 3.18);
+    tl.fromTo("#s07-c2", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 3.50);
+    tl.to("#s07-c2", { opacity: 0, duration: 0.22 }, 6.18);
+    tl.fromTo("#s07-c3", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 6.50);
+    tl.to("#s07-c3", { opacity: 0, duration: 0.22 }, 9.38);
+    tl.fromTo("#s07-c4", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 9.70);
+    tl.to("#s07-c4", { opacity: 0, duration: 0.22 }, 13.18);
+    window.__timelines["s07"] = tl;
+  </script>
+</template>

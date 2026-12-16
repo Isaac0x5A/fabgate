@@ -1,0 +1,73 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s06-head { position: absolute; left: 132px; top: 118px; width: 1200px; }
+    #s06-h { margin-top: 18px; font-size: 54px; }
+    #s06-code { left: 120px; top: 262px; width: 1010px; height: 626px; font-size: 28px; line-height: 1.72; }
+    #s06-code .ln { display: block; white-space: pre; }
+    #s06-side { position: absolute; left: 1180px; top: 300px; width: 620px; }
+    #s06-item { display: flex; gap: 16px; align-items: flex-start; margin-bottom: 30px; }
+    #s06-num { font-family: var(--mono); font-size: 20px; color: var(--acc); padding-top: 6px; }
+    #s06-side .tx { font-size: 28px; line-height: 1.6; color: #b9c8dc; }
+    #s06-side .tx b { color: #eef3fa; font-weight: 700; }
+  </style>
+  <div id="root" data-composition-id="s06" data-width="1920" data-height="1080">
+    <div id="s06-head" class="stage">
+      <div id="s06-kicker" class="kicker" data-layout-ignore="true">INTERFACE</div>
+      <div id="s06-h" class="h2">它调用的是这些接口</div>
+    </div>
+    <div id="s06-code" class="codebox" data-layout-ignore="true">
+      <span id="s06-l0" class="ln cmt">// 建工程与原理图</span>
+      <span id="s06-l1" class="ln"><span class="key">await</span> eda.dmt_Project.<span class="str">createProject</span>(name);</span>
+      <span id="s06-l2" class="ln"><span class="key">await</span> eda.dmt_Schematic.<span class="str">createSchematic</span>();</span>
+      <span id="s06-l3" class="ln"> </span>
+      <span id="s06-l4" class="ln cmt">// 放器件：库器件 / 坐标 / 角度 / 进BOM / 转PCB</span>
+      <span id="s06-l5" class="ln"><span class="key">await</span> eda.sch_PrimitiveComponent.<span class="str">create</span>(</span>
+      <span id="s06-l6" class="ln">  device, x, y, <span class="num">0</span>, <span class="key">false</span>, <span class="key">true</span>, <span class="key">true</span>);</span>
+      <span id="s06-l7" class="ln"> </span>
+      <span id="s06-l8" class="ln cmt">// 建 PCB 并放置</span>
+      <span id="s06-l9" class="ln"><span class="key">await</span> eda.dmt_Pcb.<span class="str">createPcb</span>();</span>
+      <span id="s06-l10" class="ln"><span class="key">await</span> eda.pcb_PrimitiveComponent.<span class="str">create</span>(ref, <span class="num">1</span>, x, y, <span class="num">90</span>, <span class="key">false</span>);</span>
+    </div>
+    <div id="s06-side">
+      <div id="s06-i1" class="rowline">
+        <div class="num" id="s06-num" data-layout-ignore="true">01</div>
+        <div class="tx" id="s06-tx">器件来自哪个<b>库</b>，用 UUID 锁定</div>
+      </div>
+      <div id="s06-i2" class="rowline">
+        <div class="num" id="s06-num2" data-layout-ignore="true">02</div>
+        <div class="tx" id="s06-tx2">是否<b>进物料清单</b>，决定 BOM 里有没有它</div>
+      </div>
+      <div id="s06-i3" class="rowline">
+        <div class="num" id="s06-num3" data-layout-ignore="true">03</div>
+        <div class="tx" id="s06-tx3">是否<b>转到 PCB</b>，决定板上有没有它</div>
+      </div>
+    </div>
+    <div id="s06-idx" class="idx" data-layout-ignore="true">06 / 20</div>
+    <div id="s06-cap" class="cap">
+      <div id="s06-c1" class="cue">它调用的是这些接口</div>
+      <div id="s06-c2" class="cue">建工程、建原理图、放器件</div>
+      <div id="s06-c3" class="cue">放置时还要声明三件事</div>
+      <div id="s06-c4" class="cue">来自哪个库、进不进 BOM、转不转 PCB</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s06-kicker", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.55 }, 0);
+    tl.fromTo("#s06-h", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.25);
+    tl.fromTo("#s06-code", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" }, 0.5);
+    tl.fromTo("#s06-code .ln", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.32, stagger: 0.13, ease: "power2.out" }, 1.1);
+    tl.fromTo("#s06-i1", { opacity: 0, x: 18 }, { opacity: 1, x: 0, duration: 0.55 }, 5.3);
+    tl.fromTo("#s06-i2", { opacity: 0, x: 18 }, { opacity: 1, x: 0, duration: 0.55 }, 6.5);
+    tl.fromTo("#s06-i3", { opacity: 0, x: 18 }, { opacity: 1, x: 0, duration: 0.55 }, 7.6);
+    tl.fromTo("#s06-c1", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 0.30);
+    tl.to("#s06-c1", { opacity: 0, duration: 0.22 }, 3.18);
+    tl.fromTo("#s06-c2", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 3.50);
+    tl.to("#s06-c2", { opacity: 0, duration: 0.22 }, 6.98);
+    tl.fromTo("#s06-c3", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 7.30);
+    tl.to("#s06-c3", { opacity: 0, duration: 0.22 }, 10.18);
+    tl.fromTo("#s06-c4", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 10.50);
+    tl.to("#s06-c4", { opacity: 0, duration: 0.22 }, 15.38);
+    window.__timelines["s06"] = tl;
+  </script>
+</template>

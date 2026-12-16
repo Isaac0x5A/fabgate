@@ -1,0 +1,74 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s05-left { position: absolute; left: 132px; top: 210px; width: 800px; }
+    #s05-steps .step { font-family: var(--mono); font-size: 28px; line-height: 1.9; color: #7f92a8; letter-spacing: 0.02em; }
+    #s05-h { margin: 22px 0 24px; font-size: 58px; }
+    #s05-rule { width: 0; margin-bottom: 28px; }
+    #s05-box { left: 978px; top: 268px; width: 804px; padding: 30px 34px; }
+    #s05-box .l1 { color: #8fd6a8; }
+    #s05-box .l2 { color: #9fb2c8; font-size: 28px; margin-top: 14px; }
+    #s05-stamp { position: absolute; left: 978px; top: 556px; display: flex; gap: 14px; }
+    #s05-s1 { font-family: var(--mono); font-size: 20px; color: #ffd08a; border: 1px solid rgba(255,171,77,0.42); border-radius: 8px; padding: 8px 16px; }
+    #s05-s2 { font-family: var(--mono); font-size: 20px; color: #9fc4f0; border: 1px solid rgba(78,161,255,0.34); border-radius: 8px; padding: 8px 16px; }
+  </style>
+  <div id="root" data-composition-id="s05" data-width="1920" data-height="1080">
+    <div id="s05-left" class="stage">
+      <div id="s05-kicker" class="kicker" data-layout-ignore="true">METHOD</div>
+      <div id="s05-h" class="h2">难点不在写文案<br />是让它真的动手</div>
+      <div id="s05-rule" class="rule" style="width:220px"></div>
+      <div id="s05-lead" class="lead">AI 直接操作编辑器：建工程、开图页、放器件、转 PCB。<br />每一步都落进真实的工程文件里。</div>
+      <div id="s05-steps" style="margin-top:44px">
+        <div id="s05-p1" class="step">01 &nbsp; dmt_Project.createProject</div>
+        <div id="s05-p2" class="step">02 &nbsp; dmt_Schematic.createSchematic</div>
+        <div id="s05-p3" class="step">03 &nbsp; sch_PrimitiveComponent.create</div>
+        <div id="s05-p4" class="step">04 &nbsp; dmt_Pcb.createPcb</div>
+      </div>
+    </div>
+    <div id="s05-box" class="codebox" data-layout-ignore="true">
+      <div class="rowline"><span class="dim2">$</span><span class="l1">lceda-pro invoke \</span></div>
+      <div class="rowline"><span class="dim2">&nbsp;</span><span class="l1">--code-file demo/draw-demo.js</span></div>
+      <div class="l2">嘉立创EDA 专业版 4.1.128 · 半离线模式</div>
+    </div>
+    <div id="s05-stamp" data-layout-ignore="true">
+      <div id="s05-s1">每一步都写进 eprj3</div>
+      <div id="s05-s2">不是截图，是操作</div>
+    </div>
+    <div id="s05-idx" class="idx" data-layout-ignore="true">05 / 20</div>
+    <div id="s05-cap" class="cap">
+      <div id="s05-c1" class="cue">难点不是写文案</div>
+      <div id="s05-c2" class="cue">是让 AI 真的去操作编辑器</div>
+      <div id="s05-c3" class="cue">用的是专业版自带的命令行接口</div>
+      <div id="s05-c4" class="cue">每一步都落进真实工程里</div>
+      <div id="s05-c5" class="cue">不是模拟，是驱动</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s05-kicker", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.6 }, 0);
+    tl.fromTo("#s05-h", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" }, 0.3);
+    tl.fromTo("#s05-rule", { width: 0, opacity: 0 }, { width: 220, opacity: 1, duration: 0.9, ease: "power2.inOut" }, 1.0);
+    tl.fromTo("#s05-lead", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.8 }, 1.4);
+    tl.fromTo("#s05-box", { opacity: 0, y: 24, x: 24 }, { opacity: 1, y: 0, x: 0, duration: 1.0, ease: "power3.out" }, 4.8);
+    tl.fromTo("#s05-s1", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5 }, 5.6);
+    tl.fromTo("#s05-s2", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.5 }, 5.95);
+    tl.fromTo("#s05-c1", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 0.30);
+    tl.to("#s05-c1", { opacity: 0, duration: 0.22 }, 2.58);
+    tl.fromTo("#s05-c2", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 2.90);
+    tl.to("#s05-c2", { opacity: 0, duration: 0.22 }, 6.18);
+    tl.fromTo("#s05-c3", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 6.50);
+    tl.to("#s05-c3", { opacity: 0, duration: 0.22 }, 9.98);
+    tl.fromTo("#s05-c4", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 10.30);
+    tl.to("#s05-c4", { opacity: 0, duration: 0.22 }, 13.58);
+    tl.fromTo("#s05-c5", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 13.90);
+    tl.to("#s05-c5", { opacity: 0, duration: 0.22 }, 15.98);
+    tl.fromTo("#s05-box", { borderColor: "rgba(78,161,255,0.26)" }, { borderColor: "rgba(78,161,255,0.62)", duration: 1.1, ease: "sine.inOut" }, 11.6);
+    tl.to("#s05-box", { borderColor: "rgba(78,161,255,0.26)", duration: 1.4, ease: "sine.inOut" }, 13.2);
+    tl.fromTo("#s05-stamp", { y: 0, opacity: 1 }, { y: -6, duration: 1.2, ease: "sine.inOut" }, 14.2);
+    tl.fromTo("#s05-p1", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.4 }, 7.0);
+    tl.fromTo("#s05-p2", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.4 }, 7.8);
+    tl.fromTo("#s05-p3", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.4 }, 8.6);
+    tl.fromTo("#s05-p4", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.4 }, 9.4);
+    window.__timelines["s05"] = tl;
+  </script>
+</template>

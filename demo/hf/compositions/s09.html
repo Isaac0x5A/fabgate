@@ -1,0 +1,82 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s09-left { position: absolute; left: 132px; top: 316px; width: 470px; }
+    #s09-h { margin-top: 20px; font-size: 54px; line-height: 1.3; }
+    #s09-rule { width: 0; margin: 30px 0 28px; }
+    #s09-term { left: 668px; top: 140px; width: 1130px; height: 740px; background: #070c14; border-color: rgba(78,161,255,0.3); padding: 0; }
+    #s09-bar { height: 46px; display: flex; align-items: center; gap: 9px; padding: 0 18px; border-bottom: 1px solid rgba(78,161,255,0.14); }
+    #s09-bar i { width: 11px; height: 11px; border-radius: 50%; background: #2c3b4e; display: block; }
+    #s09-bar .t { margin-left: 14px; font-family: var(--mono); font-size: 17px; color: #7f92a8; letter-spacing: 0.08em; }
+    #s09-in { padding: 24px 32px; font-family: var(--mono); font-size: 28px; line-height: 1.7; }
+    #s09-cmd { color: #8fd6a8; }
+    #s09-body .ln { display: block; white-space: pre; opacity: 0; }
+    #s09-body { margin-top: 14px; }
+    #s09-body .s { color: #cfe0f5; }
+    #s09-body .k { color: #7fb6ff; }
+    #s09-body .n { color: #ffc46b; }
+    #s09-cursor { display: inline-block; width: 11px; height: 24px; background: #8fd6a8; vertical-align: -3px; }
+  </style>
+  <div id="root" data-composition-id="s09" data-width="1920" data-height="1080">
+    <div id="s09-left" class="stage">
+      <div id="s09-kicker" class="kicker" data-layout-ignore="true">EVIDENCE 03</div>
+      <div id="s09-h" class="h2">命令的<br />真实返回</div>
+      <div id="s09-rule" class="rule" style="width:180px"></div>
+      <div id="s09-lead" class="lead" style="font-size:28px">终端原样输出<br />不是后期配音</div>
+    </div>
+    <div id="s09-term" class="codebox" data-layout-ignore="true">
+      <div id="s09-bar"><i></i><i></i><i></i><span class="t">lceda-pro · invoke</span></div>
+      <div id="s09-in">
+        <div id="s09-cmd">$ lceda-pro invoke --code-file demo/draw-demo.js</div>
+        <div id="s09-body">
+          <span id="s09-j0" class="ln">{ <span class="k">"ok"</span>: <span class="n">true</span>, <span class="k">"value"</span>: {</span>
+          <span id="s09-j1" class="ln">    <span class="k">"steps"</span>: [</span>
+          <span id="s09-j2" class="ln">      <span class="s">"新建工程 AI-555-Demo-1797413806613"</span>,</span>
+          <span id="s09-j3" class="ln">      <span class="s">"打开工程 ok"</span>,</span>
+          <span id="s09-j4" class="ln">      <span class="s">"创建原理图 ef817a96c5d0b3ad"</span>,</span>
+          <span id="s09-j5" class="ln">      <span class="s">"激活图页 ok"</span>,</span>
+          <span id="s09-j6" class="ln">      <span class="s">"放置器件 8 个"</span>,</span>
+          <span id="s09-j7" class="ln">      <span class="s">"创建 PCB 7ecd5e4492da473b"</span>,</span>
+          <span id="s09-j8" class="ln">      <span class="s">"激活 PCB ok"</span>,</span>
+          <span id="s09-j9" class="ln">      <span class="s">"PCB 放置器件 5 个"</span>,</span>
+          <span id="s09-j10" class="ln">      <span class="s">"打开 3D 预览"</span> ],</span>
+          <span id="s09-j11" class="ln">    <span class="k">"ok"</span>: <span class="n">true</span> } }</span>
+        </div>
+      </div>
+    </div>
+    <div id="s09-idx" class="idx" data-layout-ignore="true">09 / 20</div>
+    <div id="s09-cap" class="cap">
+      <div id="s09-c1" class="cue">第三条是命令的真实返回</div>
+      <div id="s09-c2" class="cue">新建工程、创建原理图</div>
+      <div id="s09-c3" class="cue">放置八个器件、创建 PCB</div>
+      <div id="s09-c4" class="cue">一步不落</div>
+      <div id="s09-c5" class="cue">这不是旁白，是程序打的报告</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s09-kicker", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.55 }, 0);
+    tl.fromTo("#s09-h", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.85, ease: "power3.out" }, 0.25);
+    tl.fromTo("#s09-rule", { width: 0, opacity: 0 }, { width: 180, opacity: 1, duration: 0.8, ease: "power2.inOut" }, 0.9);
+    tl.fromTo("#s09-lead", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.7 }, 1.3);
+    tl.fromTo("#s09-term", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" }, 0.4);
+    tl.fromTo("#s09-cmd", { opacity: 0, width: 0 }, { opacity: 1, width: "auto", duration: 1.1, ease: "steps(24)" }, 1.1);
+    tl.fromTo("#s09-j0", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.4);
+    tl.fromTo("#s09-j1", { opacity: 0 }, { opacity: 1, duration: 0.3 }, 2.7);
+    tl.fromTo("#s09-j2", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.34, stagger: 0.52, ease: "power2.out" }, 3.3);
+    tl.to("#s09-j10", { backgroundColor: "rgba(0,0,0,0)", duration: 0.4 }, 11.4);
+    tl.to("#s09-j10", { backgroundColor: "rgba(0,0,0,0)", duration: 1.0 }, 13.4);
+    tl.fromTo("#s09-j11", { opacity: 0 }, { opacity: 1, duration: 0.4 }, 8.2);
+    tl.fromTo("#s09-c1", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 0.30);
+    tl.to("#s09-c1", { opacity: 0, duration: 0.22 }, 3.58);
+    tl.fromTo("#s09-c2", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 3.90);
+    tl.to("#s09-c2", { opacity: 0, duration: 0.22 }, 6.78);
+    tl.fromTo("#s09-c3", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 7.10);
+    tl.to("#s09-c3", { opacity: 0, duration: 0.22 }, 9.98);
+    tl.fromTo("#s09-c4", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 10.30);
+    tl.to("#s09-c4", { opacity: 0, duration: 0.22 }, 12.18);
+    tl.fromTo("#s09-c5", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 12.50);
+    tl.to("#s09-c5", { opacity: 0, duration: 0.22 }, 16.68);
+    window.__timelines["s09"] = tl;
+  </script>
+</template>

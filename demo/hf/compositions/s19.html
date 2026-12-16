@@ -1,0 +1,94 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s19-left { position: absolute; left: 132px; top: 256px; width: 760px; }
+    #s19-h { margin: 20px 0 26px; font-size: 62px; line-height: 1.24; }
+    #s19-h em { font-style: normal; color: #ffab4d; }
+    #s19-rule { width: 0; margin-bottom: 28px; }
+    #s19-why { margin-top: 40px; }
+    #s19-why .w { display: flex; gap: 14px; margin-bottom: 20px; align-items: baseline; }
+    #s19-why .x { font-family: var(--mono); font-size: 20px; color: #ff8f89; }
+    #s19-why .t { font-size: 28px; color: #b9c8dc; }
+    #s19-card {
+      position: absolute; left: 1010px; top: 214px; width: 780px; height: 620px;
+      border-radius: 20px; border: 1px solid rgba(255,171,77,0.34);
+      background: radial-gradient(ellipse at 50% 40%, rgba(60,36,12,0.55), rgba(8,10,16,0.9));
+      padding: 36px 40px;
+    }
+    #s19-card .ch { font-family: var(--mono); font-size: 18px; letter-spacing: 0.2em; color: #b39468; }
+    #s19-card .cn { font-size: 30px; font-weight: 700; margin-top: 12px; color: #ffd9a8; }
+    #s19-die { position: absolute; left: 50%; top: 300px; transform: translate(-50%, -50%); }
+    #s19-die svg { display: block; }
+    #s19-deg {
+      position: absolute; left: 40px; bottom: 40px; font-family: var(--mono); font-size: 58px;
+      font-weight: 700; color: #ffab4d;
+    }
+    #s19-expect {
+      position: absolute; right: 40px; bottom: 46px; text-align: right;
+      font-family: var(--mono); font-size: 20px; line-height: 1.7; color: #9fb2c8;
+    }
+    #s19-expect b { color: #8fd6a8; font-weight: 400; }
+  </style>
+  <div id="root" data-composition-id="s19" data-width="1920" data-height="1080">
+    <div id="s19-left" class="stage">
+      <div id="s19-kicker" class="kicker" data-layout-ignore="true">VALUE</div>
+      <div id="s19-h" class="h2">一条提醒<br /><em>省一批板</em></div>
+      <div id="s19-rule" class="rule" style="width:200px"></div>
+      <div id="s19-lead" class="lead" style="font-size:28px">整批板可能因此贴反一颗灯。<br />而这类错误，设计规则检查查不出来。</div>
+      <div id="s19-why">
+        <div id="s19-w1" class="w"><span class="x">×</span><span class="t">DRC 只看间距、线宽、短路</span></div>
+        <div id="s19-w2" class="w"><span class="x">×</span><span class="t">ERC 只看电气连接是否成立</span></div>
+        <div id="s19-w3" class="w"><span class="x">✓</span><span class="t">只有把三份文件摆在一起才看得见</span></div>
+      </div>
+    </div>
+    <div id="s19-card">
+      <div class="ch" data-layout-ignore="true">D2 · LED · PLACEMENT</div>
+      <div class="cn">极性元件角度可疑</div>
+      <div id="s19-die">
+        <svg width="240" height="240" viewBox="0 0 240 240">
+          <circle cx="120" cy="120" r="104" fill="none" stroke="rgba(255,171,77,0.3)" stroke-width="2" stroke-dasharray="6 10" />
+          <g id="s19-rotor" transform="rotate(0 120 120)">
+            <polygon points="70,120 150,86 150,154" fill="#ffab4d" opacity="0.92" />
+            <line x1="152" y1="84" x2="152" y2="156" stroke="#ffab4d" stroke-width="7" stroke-linecap="round" />
+            <line x1="96" y1="60" x2="96" y2="30" stroke="#8fd6a8" stroke-width="4" stroke-linecap="round" />
+            <line x1="144" y1="60" x2="144" y2="30" stroke="#8fd6a8" stroke-width="4" stroke-linecap="round" />
+          </g>
+          <circle cx="120" cy="120" r="4" fill="rgba(255,255,255,0.5)" />
+        </svg>
+      </div>
+      <div id="s19-deg">270°</div>
+      <div id="s19-expect" data-layout-ignore="true">期望角度<br /><b>0° / 180°</b></div>
+    </div>
+    <div id="s19-idx" class="idx" data-layout-ignore="true">19 / 20</div>
+    <div id="s19-cap" class="cap">
+      <div id="s19-c1" class="cue">别小看这一条</div>
+      <div id="s19-c2" class="cue">整批板可能贴反一颗灯</div>
+      <div id="s19-c3" class="cue">这类错误 DRC 查不出来</div>
+      <div id="s19-c4" class="cue">价值就是下单前拦下来</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s19-kicker", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.55 }, 0);
+    tl.fromTo("#s19-h", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.85, ease: "power3.out" }, 0.2);
+    tl.fromTo("#s19-rule", { width: 0, opacity: 0 }, { width: 200, opacity: 1, duration: 0.8, ease: "power2.inOut" }, 0.85);
+    tl.fromTo("#s19-lead", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.7 }, 1.2);
+    tl.fromTo("#s19-card", { opacity: 0, x: 36, scale: 0.96 }, { opacity: 1, x: 0, scale: 1, duration: 1.0, ease: "power3.out" }, 0.6);
+    tl.fromTo("#s19-rotor", { rotation: 0 }, { rotation: 270, svgOrigin: "120 120", duration: 1.5, ease: "power3.inOut" }, 2.3);
+    tl.fromTo("#s19-deg", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 2.0);
+    tl.fromTo("#s19-w1", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.5 }, 3.0);
+    tl.fromTo("#s19-w2", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.5 }, 4.0);
+    tl.fromTo("#s19-w3", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.5 }, 8.4);
+    tl.fromTo("#s19-expect", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 5.6);
+    tl.fromTo("#s19-c1", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 0.30);
+    tl.to("#s19-c1", { opacity: 0, duration: 0.22 }, 2.58);
+    tl.fromTo("#s19-c2", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 2.90);
+    tl.to("#s19-c2", { opacity: 0, duration: 0.22 }, 5.98);
+    tl.fromTo("#s19-c3", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 6.30);
+    tl.to("#s19-c3", { opacity: 0, duration: 0.22 }, 9.58);
+    tl.fromTo("#s19-c4", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 9.90);
+    tl.to("#s19-c4", { opacity: 0, duration: 0.22 }, 13.38);
+    tl.fromTo("#s19-card", { boxShadow: "0 0 0 rgba(255,171,77,0)" }, { boxShadow: "0 0 46px rgba(255,171,77,0.22)", duration: 1.6, ease: "sine.inOut" }, 11.2);
+    window.__timelines["s19"] = tl;
+  </script>
+</template>

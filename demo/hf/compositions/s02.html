@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s02-left { position: absolute; left: 132px; top: 300px; width: 720px; }
+    #s02-h { margin: 22px 0 26px; }
+    #s02-rule { width: 0; margin-bottom: 30px; }
+    #s02-shot { left: 880px; top: 268px; width: 940px; height: 591px; }
+    #s02-img { transform: scale(1.0); }
+  </style>
+  <div id="root" data-composition-id="s02" data-width="1920" data-height="1080">
+    <div id="s02-left" class="stage">
+      <div id="s02-kicker" class="kicker" data-layout-ignore="true">RESULT · 01</div>
+      <div id="s02-h" class="h2">先看结果</div>
+      <div id="s02-rule" class="rule" style="width:260px"></div>
+      <div id="s02-lead" class="lead">一块已经完成布局与布线的板子。<br />电源、主控、阻容、接口，全部收在板框以内。</div>
+    </div>
+    <div id="s02-shot" class="shot" data-layout-allow-overflow="true">
+      <img id="s02-img" src="assets/img/board-pcb.png" alt="placed and routed board" />
+    </div>
+    <div id="s02-idx" class="idx" data-layout-ignore="true">02 / 20</div>
+    <div id="s02-cap" class="cap">
+      <div id="s02-c1" class="cue">先看结果</div>
+      <div id="s02-c2" class="cue">布局布线都已完成</div>
+      <div id="s02-c3" class="cue">电源、主控、阻容、接口</div>
+      <div id="s02-c4" class="cue">红线是顶层，蓝线是底层</div>
+      <div id="s02-c5" class="cue">全部收在板框以内</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s02-kicker", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.6, ease: "power2.out" }, 0);
+    tl.fromTo("#s02-h", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.3);
+    tl.fromTo("#s02-rule", { width: 0, opacity: 0 }, { width: 260, opacity: 1, duration: 0.9, ease: "power2.inOut" }, 0.9);
+    tl.fromTo("#s02-lead", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 1.3);
+    tl.fromTo("#s02-shot", { opacity: 0, scale: 0.96, x: 30 }, { opacity: 1, scale: 1, x: 0, duration: 1.2, ease: "power3.out" }, 0.4);
+    tl.fromTo("#s02-img", { scale: 1.0 }, { scale: 1.08, duration: 15.7, ease: "none" }, 0.4);
+    tl.fromTo("#s02-c1", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 0.40);
+    tl.to("#s02-c1", { opacity: 0, duration: 0.22 }, 2.68);
+    tl.fromTo("#s02-c2", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 3.00);
+    tl.to("#s02-c2", { opacity: 0, duration: 0.22 }, 5.78);
+    tl.fromTo("#s02-c3", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 6.10);
+    tl.to("#s02-c3", { opacity: 0, duration: 0.22 }, 9.18);
+    tl.fromTo("#s02-c4", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 9.50);
+    tl.to("#s02-c4", { opacity: 0, duration: 0.22 }, 12.78);
+    tl.fromTo("#s02-c5", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 13.10);
+    tl.to("#s02-c5", { opacity: 0, duration: 0.22 }, 15.78);
+    window.__timelines["s02"] = tl;
+  </script>
+</template>

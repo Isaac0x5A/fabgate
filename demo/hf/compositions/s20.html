@@ -1,0 +1,70 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s20-bg { position: absolute; inset: 0; opacity: 0.16; }
+    #s20-bg img { width: 100%; height: 100%; object-fit: cover; filter: blur(3px) saturate(0.7); }
+    #s20-veil { position: absolute; inset: 0; background: radial-gradient(ellipse 70% 60% at 34% 50%, rgba(5,7,12,0.5), rgba(5,7,12,0.96) 78%); }
+    #s20-left { position: absolute; left: 150px; top: 330px; width: 760px; }
+    #s20-kicker { margin-bottom: 26px; }
+    #s20-h { font-size: 92px; font-weight: 800; letter-spacing: -0.01em; }
+    #s20-sub { margin-top: 28px; font-size: 30px; color: #93a1b6; line-height: 1.7; }
+    #s20-card {
+      position: absolute; left: 1050px; top: 306px; width: 740px; padding: 40px 44px;
+      border-radius: 18px; border: 1px solid var(--line); background: rgba(8,13,21,0.86);
+    }
+    #s20-card .lbl { font-family: var(--mono); font-size: 18px; letter-spacing: 0.22em; color: #7f92a8; }
+    #s20-repo { margin-top: 14px; font-family: var(--mono); font-size: 30px; color: #7fb6ff; letter-spacing: -0.01em; }
+    #s20-tags { margin-top: 34px; display: flex; flex-wrap: wrap; gap: 12px; }
+    #s20-tags .tag { font-size: 21px; padding: 10px 20px; }
+    #s20-line { height: 1px; background: rgba(78,161,255,0.16); margin: 30px 0 24px; }
+    #s20-meta { font-size: 22px; color: #7f8da2; line-height: 1.75; }
+  </style>
+  <div id="root" data-composition-id="s20" data-width="1920" data-height="1080">
+    <div id="s20-bg"><img id="s20-bgimg" src="assets/img/board-06-crop.png" alt="board backdrop" /></div>
+    <div id="s20-veil"></div>
+    <div id="s20-left" class="stage">
+      <div id="s20-kicker" class="kicker" data-layout-ignore="true">THANKS FOR WATCHING</div>
+      <div id="s20-h">感谢观看</div>
+      <div id="s20-sub">板子与工具都已开源。<br />如果你也在用 AI 做硬件，欢迎交流。</div>
+    </div>
+    <div id="s20-card">
+      <div class="lbl" data-layout-ignore="true">REPOSITORY</div>
+      <div id="s20-repo">github.com/Isaac0x5A/fabgate</div>
+      <div id="s20-line"></div>
+      <div id="s20-tags" data-layout-ignore="true">
+        <span class="tag">#嘉立创EDA AI生态热身赛</span>
+        <span class="tag">FabGate</span>
+        <span class="tag">555 呼吸灯</span>
+      </div>
+      <div id="s20-meta" style="margin-top:26px" data-layout-ignore="true">用 AI 在嘉立创EDA 画板 · 全流程实录</div>
+    </div>
+    <div id="s20-idx" class="idx" data-layout-ignore="true">20 / 20</div>
+    <div id="s20-cap" class="cap">
+      <div id="s20-c1" class="cue">板子与工具都已开源</div>
+      <div id="s20-c2" class="cue">github.com/Isaac0x5A/fabgate</div>
+      <div id="s20-c3" class="cue">欢迎交流</div>
+      <div id="s20-c4" class="cue">感谢观看</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s20-bgimg", { scale: 1.06 }, { scale: 1.14, duration: 11.4, ease: "none" }, 0);
+    tl.fromTo("#s20-kicker", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.65 }, 0.2);
+    tl.fromTo("#s20-h", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" }, 0.5);
+    tl.fromTo("#s20-sub", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.8 }, 1.4);
+    tl.fromTo("#s20-card", { opacity: 0, x: 34 }, { opacity: 1, x: 0, duration: 0.95, ease: "power3.out" }, 3.4);
+    tl.fromTo("#s20-repo", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6 }, 4.2);
+    tl.fromTo("#s20-tags", { opacity: 0, y: 10 }, { opacity: 1, y: 0, duration: 0.6 }, 5.0);
+    tl.fromTo("#s20-meta", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 5.6);
+    tl.fromTo("#s20-c1", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 0.30);
+    tl.to("#s20-c1", { opacity: 0, duration: 0.22 }, 3.58);
+    tl.fromTo("#s20-c2", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 3.90);
+    tl.to("#s20-c2", { opacity: 0, duration: 0.22 }, 6.98);
+    tl.fromTo("#s20-c3", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 7.30);
+    tl.to("#s20-c3", { opacity: 0, duration: 0.22 }, 8.98);
+    tl.fromTo("#s20-c4", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 9.30);
+    tl.to("#s20-c4", { opacity: 0, duration: 0.22 }, 11.28);
+    tl.fromTo("#s20-card", { boxShadow: "0 0 0 rgba(78,161,255,0)" }, { boxShadow: "0 0 52px rgba(78,161,255,0.18)", duration: 1.8, ease: "sine.inOut" }, 8.4);
+    window.__timelines["s20"] = tl;
+  </script>
+</template>

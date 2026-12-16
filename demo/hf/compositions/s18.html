@@ -1,0 +1,78 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s18-term { left: 108px; top: 176px; width: 1180px; height: 632px; background: #070c14; padding: 0; }
+    #s18-bar { height: 46px; display: flex; align-items: center; gap: 9px; padding: 0 18px; border-bottom: 1px solid rgba(78,161,255,0.14); }
+    #s18-bar i { width: 11px; height: 11px; border-radius: 50%; background: #2c3b4e; display: block; }
+    #s18-bar .t { margin-left: 14px; font-family: var(--mono); font-size: 17px; color: #7f92a8; letter-spacing: 0.08em; }
+    #s18-in { padding: 26px 32px; font-family: var(--mono); font-size: 27px; line-height: 1.84; }
+    #s18-in .ln { display: block; white-space: pre; }
+    #s18-in .warn { color: #ffab4d; }
+    #s18-in .pass { color: #8fd6a8; }
+    #s18-in .dim { color: #8496ac; }
+    #s18-in .head { color: #cfe0f5; }
+    #s18-stats { position: absolute; left: 1340px; top: 168px; width: 470px; }
+    #s18-stats .st { margin-bottom: 24px; }
+    #s18-stats .n { font-size: 96px; font-weight: 800; line-height: 1; letter-spacing: -0.02em; }
+    #s18-stats .l { font-family: var(--mono); font-size: 19px; letter-spacing: 0.2em; color: #7f92a8; margin-top: 12px; }
+    #s18-verdict {
+      position: absolute; left: 1340px; top: 640px; width: 470px; font-size: 28px; line-height: 1.6; color: #c3d2e6;
+      border-left: 2px solid rgba(78,161,255,0.5); padding-left: 20px;
+    }
+    #s18-verdict b { color: #8fd6a8; }
+  </style>
+  <div id="root" data-composition-id="s18" data-width="1920" data-height="1080">
+    <div id="s18-term" class="codebox" data-layout-ignore="true">
+      <div id="s18-bar"><i></i><i></i><i></i><span class="t">fabgate · check 555呼吸灯板</span></div>
+      <div id="s18-in">
+        <span id="s18-l0" class="ln head">工程      555呼吸灯板</span>
+        <span id="s18-l1" class="ln dim">BOM 3 份 / 坐标 3 份 / 网表 3 页</span>
+        <span id="s18-l2" class="ln"> </span>
+        <span id="s18-l3" class="ln warn">[!] V1  部分来源没有任何器件（空图页或空板）</span>
+        <span id="s18-l4" class="ln pass">[✓] V1  位号对齐：BOM 28 / 坐标 28 / 网表 28</span>
+        <span id="s18-l5" class="ln pass">[✓] V2  封装名一致（比对 28 个位号）</span>
+        <span id="s18-l6" class="ln pass">[✓] V3  料号数量一致（20 个料号，按去重位号计）</span>
+        <span id="s18-l7" class="ln warn">[!] V4  1 个极性元件角度可疑，需人工确认</span>
+        <span id="s18-l8" class="ln warn">        D2: 角度 270°（LED 期望 0/180）</span>
+        <span id="s18-l9" class="ln"> </span>
+        <span id="s18-l10" class="ln head">结论：三件套自洽，可以发板</span>
+      </div>
+    </div>
+    <div id="s18-stats" data-layout-ignore="true">
+      <div id="s18-s1" class="st"><div class="n" style="color:#8fd6a8">0</div><div class="l">错误</div></div>
+      <div id="s18-s2" class="st"><div class="n" style="color:#ffab4d">2</div><div class="l">警告</div></div>
+      <div id="s18-s3" class="st"><div class="n" style="color:#7fb6ff">28</div><div class="l">位号已对齐</div></div>
+    </div>
+    <div id="s18-verdict">三件套<b>自洽</b>，<br />可以发板。</div>
+    <div id="s18-idx" class="idx" data-layout-ignore="true">18 / 20</div>
+    <div id="s18-cap" class="cap">
+      <div id="s18-c1" class="cue">这是它在这块板上的真实输出</div>
+      <div id="s18-c2" class="cue">28 个位号全部对齐</div>
+      <div id="s18-c3" class="cue">封装和数量一致</div>
+      <div id="s18-c4" class="cue">只报一条需要人工确认</div>
+      <div id="s18-c5" class="cue">D2 角度 270 度，LED 应为 0 或 180</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s18-term", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.85, ease: "power3.out" }, 0.2);
+    tl.fromTo("#s18-in .ln", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.42, ease: "power2.out" }, 1.4);
+    tl.fromTo("#s18-s1", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6 }, 5.0);
+    tl.fromTo("#s18-s2", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6 }, 5.4);
+    tl.fromTo("#s18-s3", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6 }, 5.8);
+    tl.fromTo("#s18-verdict", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7 }, 10.4);
+    tl.to("#s18-l8", { backgroundColor: "rgba(0,0,0,0)", duration: 0.4 }, 12.6);
+    tl.to("#s18-l8", { backgroundColor: "rgba(0,0,0,0)", duration: 1.1 }, 15.6);
+    tl.fromTo("#s18-c1", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 0.30);
+    tl.to("#s18-c1", { opacity: 0, duration: 0.22 }, 3.58);
+    tl.fromTo("#s18-c2", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 3.90);
+    tl.to("#s18-c2", { opacity: 0, duration: 0.22 }, 6.78);
+    tl.fromTo("#s18-c3", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 7.10);
+    tl.to("#s18-c3", { opacity: 0, duration: 0.22 }, 9.58);
+    tl.fromTo("#s18-c4", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 9.90);
+    tl.to("#s18-c4", { opacity: 0, duration: 0.22 }, 12.98);
+    tl.fromTo("#s18-c5", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 13.30);
+    tl.to("#s18-c5", { opacity: 0, duration: 0.22 }, 18.38);
+    window.__timelines["s18"] = tl;
+  </script>
+</template>

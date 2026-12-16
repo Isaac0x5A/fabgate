@@ -1,0 +1,78 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s16-head { position: absolute; left: 132px; top: 118px; width: 1500px; }
+    #s16-h { margin-top: 18px; font-size: 56px; }
+    #s16-h em { font-style: normal; color: #ffab4d; }
+    #s16-grid { position: absolute; left: 132px; top: 340px; display: flex; gap: 40px; }
+    #s16-grid .fcard {
+      width: 500px; height: 330px; border-radius: 16px; padding: 34px 36px; position: relative;
+      background: rgba(10,16,26,0.8); border: 1px solid var(--line);
+    }
+    #s16-grid .fcard .fh { font-family: var(--mono); font-size: 18px; letter-spacing: 0.2em; color: #7f92a8; }
+    #s16-grid .fcard .fn { font-size: 34px; font-weight: 700; margin: 14px 0 22px; }
+    #s16-grid .fcard .fl { font-size: 21px; line-height: 1.85; color: #9fb2c8; font-family: var(--mono); }
+    #s16-grid .fcard .fk { font-size: 21px; line-height: 1.85; color: #cfe0f5; font-family: var(--mono); }
+    #s16-join {
+      position: absolute; left: 132px; top: 726px; width: 1580px; height: 2px;
+      background: linear-gradient(90deg, rgba(255,171,77,0.1), rgba(255,171,77,0.85), rgba(255,171,77,0.1));
+    }
+    #s16-verdict {
+      position: absolute; left: 50%; transform: translateX(-50%); top: 790px;
+      font-size: 40px; letter-spacing: 0.04em; color: #eef3fa;
+    }
+    #s16-verdict b { color: #ffab4d; }
+    #s16-q { position: absolute; left: 924px; top: 566px; font-size: 120px; color: rgba(255,171,77,0.5); font-weight: 700; }
+  </style>
+  <div id="root" data-composition-id="s16" data-width="1920" data-height="1080">
+    <div id="s16-head" class="stage">
+      <div id="s16-kicker" class="kicker" data-layout-ignore="true">RISK</div>
+      <div id="s16-h" class="h2">但画完，<em>不等于能发板</em></div>
+    </div>
+    <div id="s16-grid" data-layout-ignore="true">
+      <div id="s16-f1" class="fcard">
+        <div class="fh">FILE 01</div>
+        <div class="fn">物料清单 BOM</div>
+        <div class="fl">位号 · 料号 · 数量</div>
+        <div class="fk">R1  0402  10k  ×2</div>
+      </div>
+      <div id="s16-f2" class="fcard">
+        <div class="fh">FILE 02</div>
+        <div class="fn">贴片坐标</div>
+        <div class="fl">位号 · X · Y · 角度</div>
+        <div class="fk">R1  12.4  8.1  0°</div>
+      </div>
+      <div id="s16-f3" class="fcard">
+        <div class="fh">FILE 03</div>
+        <div class="fn">网表 Netlist</div>
+        <div class="fl">位号 · 封装 · 连接关系</div>
+        <div class="fk">R1  R0402  Net1/Net2</div>
+      </div>
+    </div>
+    <div id="s16-join"></div>
+    <div id="s16-verdict">三份文件，必须<b>彼此对得上</b></div>
+    <div id="s16-idx" class="idx" data-layout-ignore="true">16 / 20</div>
+    <div id="s16-cap" class="cap">
+      <div id="s16-c1" class="cue">画完不等于能发板</div>
+      <div id="s16-c2" class="cue">物料清单、贴片坐标、网表</div>
+      <div id="s16-c3" class="cue">这三份必须彼此对得上</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s16-kicker", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.55 }, 0);
+    tl.fromTo("#s16-h", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.2);
+    tl.fromTo("#s16-f1", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 2.6);
+    tl.fromTo("#s16-f2", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 3.4);
+    tl.fromTo("#s16-f3", { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: 0.7, ease: "power3.out" }, 4.2);
+    tl.fromTo("#s16-join", { scaleX: 0, transformOrigin: "left center", opacity: 0 }, { scaleX: 1, opacity: 1, duration: 1.0, ease: "power2.inOut" }, 6.4);
+    tl.fromTo("#s16-verdict", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.75, ease: "power2.out" }, 7.6);
+    tl.fromTo("#s16-c1", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 0.30);
+    tl.to("#s16-c1", { opacity: 0, duration: 0.22 }, 2.98);
+    tl.fromTo("#s16-c2", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 3.30);
+    tl.to("#s16-c2", { opacity: 0, duration: 0.22 }, 6.78);
+    tl.fromTo("#s16-c3", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 7.10);
+    tl.to("#s16-c3", { opacity: 0, duration: 0.22 }, 11.98);
+    window.__timelines["s16"] = tl;
+  </script>
+</template>

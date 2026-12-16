@@ -1,0 +1,65 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s08-left { position: absolute; left: 132px; top: 300px; width: 460px; }
+    #s08-h { margin-top: 20px; font-size: 56px; line-height: 1.28; }
+    #s08-rule { width: 0; margin: 30px 0 26px; }
+    #s08-file { font-family: var(--mono); font-size: 21px; color: #7fb6ff; }
+    #s08-code { left: 620px; top: 146px; width: 1186px; height: 706px; font-size: 27px; line-height: 1.82; padding: 30px 34px; }
+    #s08-code .ln { display: block; white-space: pre; padding: 0 8px; border-radius: 4px; }
+    #s08-code .gut { color: #33465c; display: inline-block; width: 34px; }
+  </style>
+  <div id="root" data-composition-id="s08" data-width="1920" data-height="1080">
+    <div id="s08-left" class="stage">
+      <div id="s08-kicker" class="kicker" data-layout-ignore="true">EVIDENCE 02</div>
+      <div id="s08-h" class="h2">真正画图的是<br />这段代码</div>
+      <div id="s08-rule" class="rule" style="width:180px"></div>
+      <div id="s08-file" data-layout-ignore="true">demo/draw-demo.js</div>
+    </div>
+    <div id="s08-code" class="codebox" data-layout-ignore="true">
+      <span id="s08-l0" class="ln"><span class="gut">1</span><span class="key">var</span> schUuid = <span class="key">await</span> eda.dmt_Schematic.<span class="str">createSchematic</span>();</span>
+      <span id="s08-l1" class="ln"><span class="gut">2</span><span class="key">var</span> tab = <span class="key">await</span> eda.dmt_EditorControl.<span class="str">openDocument</span>(pageUuid);</span>
+      <span id="s08-l2" class="ln"><span class="gut">3</span> </span>
+      <span id="s08-l3" class="ln"><span class="gut">4</span><span class="key">await</span> eda.sch_PrimitiveComponent.<span class="str">create</span>(</span>
+      <span id="s08-l4" class="ln"><span class="gut">5</span>  devices[i % devices.length],</span>
+      <span id="s08-l5" class="ln"><span class="gut">6</span>  spots[i][<span class="num">0</span>], spots[i][<span class="num">1</span>],</span>
+      <span id="s08-l6" class="ln"><span class="gut">7</span>  <span class="key">undefined</span>, <span class="num">0</span>, <span class="key">false</span>, <span class="key">true</span>, <span class="key">true</span>);</span>
+      <span id="s08-l7" class="ln"><span class="gut">8</span> </span>
+      <span id="s08-l8" class="ln"><span class="gut">9</span><span class="key">var</span> pcbUuid = <span class="key">await</span> eda.dmt_Pcb.<span class="str">createPcb</span>();</span>
+      <span id="s08-l9" class="ln"><span class="gut">10</span><span class="key">await</span> eda.pcb_PrimitiveComponent.<span class="str">create</span>(</span>
+      <span id="s08-l10" class="ln"><span class="gut">11</span>  { libraryUuid: lib, uuid: dev.uuid }, <span class="num">1</span>, x, y, rot, <span class="key">false</span>);</span>
+    </div>
+    <div id="s08-idx" class="idx" data-layout-ignore="true">08 / 20</div>
+    <div id="s08-cap" class="cap">
+      <div id="s08-c1" class="cue">第二条证据是这段代码</div>
+      <div id="s08-c2" class="cue">建图页、放器件、建 PCB</div>
+      <div id="s08-c3" class="cue">全部是函数调用</div>
+      <div id="s08-c4" class="cue">坐标、角度、是否进 BOM</div>
+      <div id="s08-c5" class="cue">都写在参数里</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s08-kicker", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.55 }, 0);
+    tl.fromTo("#s08-h", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.85, ease: "power3.out" }, 0.25);
+    tl.fromTo("#s08-rule", { width: 0, opacity: 0 }, { width: 180, opacity: 1, duration: 0.8, ease: "power2.inOut" }, 0.9);
+    tl.fromTo("#s08-file", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 1.2);
+    tl.fromTo("#s08-code", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.8, ease: "power3.out" }, 0.35);
+    tl.fromTo("#s08-code .ln", { opacity: 0, x: -10 }, { opacity: 1, x: 0, duration: 0.3, stagger: 0.16, ease: "power2.out" }, 0.9);
+    tl.to("#s08-l6", { backgroundColor: "rgba(0,0,0,0)", duration: 0.35 }, 4.6);
+    tl.to("#s08-l6", { backgroundColor: "rgba(0,0,0,0)", duration: 0.8 }, 6.4);
+    tl.to("#s08-l10", { backgroundColor: "rgba(0,0,0,0)", duration: 0.35 }, 10.4);
+    tl.to("#s08-l10", { backgroundColor: "rgba(0,0,0,0)", duration: 0.9 }, 12.4);
+    tl.fromTo("#s08-c1", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 0.30);
+    tl.to("#s08-c1", { opacity: 0, duration: 0.22 }, 3.38);
+    tl.fromTo("#s08-c2", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 3.70);
+    tl.to("#s08-c2", { opacity: 0, duration: 0.22 }, 6.98);
+    tl.fromTo("#s08-c3", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 7.30);
+    tl.to("#s08-c3", { opacity: 0, duration: 0.22 }, 9.98);
+    tl.fromTo("#s08-c4", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 10.30);
+    tl.to("#s08-c4", { opacity: 0, duration: 0.22 }, 13.38);
+    tl.fromTo("#s08-c5", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 13.70);
+    tl.to("#s08-c5", { opacity: 0, duration: 0.22 }, 17.68);
+    window.__timelines["s08"] = tl;
+  </script>
+</template>

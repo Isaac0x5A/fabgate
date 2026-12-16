@@ -1,0 +1,58 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .shot img { filter: brightness(0.94) contrast(1.04); }
+    #s12-left { position: absolute; left: 132px; top: 262px; width: 640px; }
+    #s12-h { margin: 20px 0 22px; font-size: 58px; }
+    #s12-rule { width: 0; margin-bottom: 26px; }
+    #s12-list { margin-top: 40px; }
+    #s12-list .it { display: flex; align-items: center; gap: 14px; margin-bottom: 20px; }
+    #s12-list .d { width: 7px; height: 7px; border-radius: 50%; background: var(--acc); box-shadow: 0 0 12px rgba(78,161,255,0.9); }
+    #s12-list .t { font-size: 28px; color: #b9c8dc; }
+    #s12-shot { right: 128px; top: 168px; width: 616px; height: 758px; }
+    #s12-area { position: absolute; right: 140px; top: 96px; font-family: var(--mono); font-size: 20px; letter-spacing: 0.24em; color: #6b7f96; }
+  </style>
+  <div id="root" data-composition-id="s12" data-width="1920" data-height="1080">
+    <div id="s12-left" class="stage">
+      <div id="s12-kicker" class="kicker" data-layout-ignore="true">SCHEMATIC · POWER</div>
+      <div id="s12-h" class="h2">电源与充电</div>
+      <div id="s12-rule" class="rule" style="width:200px"></div>
+      <div id="s12-lead" class="lead" style="font-size:28px">Type-C 进来，经过充电管理与保护电路，给锂电池充电。</div>
+      <div id="s12-list">
+        <div id="s12-i1" class="it"><span class="d"></span><span class="t">Type-C 输入与限流</span></div>
+        <div id="s12-i2" class="it"><span class="d"></span><span class="t">充电管理与状态指示</span></div>
+        <div id="s12-i3" class="it"><span class="d"></span><span class="t">电池保护与输出开关</span></div>
+      </div>
+    </div>
+    <div id="s12-shot" class="shot" data-layout-allow-overflow="true">
+      <img id="s12-img" src="assets/img/sch-power.png" alt="schematic power section" />
+    </div>
+    <div id="s12-area" data-layout-ignore="true">AREA 1 / 2</div>
+    <div id="s12-idx" class="idx" data-layout-ignore="true" style="top:132px">12 / 20</div>
+    <div id="s12-cap" class="cap">
+      <div id="s12-c1" class="cue">左边是电源与充电</div>
+      <div id="s12-c2" class="cue">Type-C 进来，充电管理</div>
+      <div id="s12-c3" class="cue">再进保护电路，给电池充电</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s12-shot", { opacity: 0, x: 40, scale: 0.96 }, { opacity: 1, x: 0, scale: 1, duration: 1.0, ease: "power3.out" }, 0.2);
+    tl.fromTo("#s12-img", { scale: 1.0 }, { scale: 1.06, duration: 9.6, ease: "none" }, 0.2);
+    tl.fromTo("#s12-kicker", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.55 }, 0.4);
+    tl.fromTo("#s12-h", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.85, ease: "power3.out" }, 0.65);
+    tl.fromTo("#s12-rule", { width: 0, opacity: 0 }, { width: 200, opacity: 1, duration: 0.8, ease: "power2.inOut" }, 1.25);
+    tl.fromTo("#s12-lead", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.7 }, 1.6);
+    tl.fromTo("#s12-i1", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.5 }, 2.6);
+    tl.fromTo("#s12-i2", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.5 }, 3.3);
+    tl.fromTo("#s12-i3", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.5 }, 6.4);
+    tl.fromTo("#s12-area", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 1.0);
+    tl.fromTo("#s12-c1", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 0.30);
+    tl.to("#s12-c1", { opacity: 0, duration: 0.22 }, 3.38);
+    tl.fromTo("#s12-c2", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 3.70);
+    tl.to("#s12-c2", { opacity: 0, duration: 0.22 }, 6.58);
+    tl.fromTo("#s12-c3", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 6.90);
+    tl.to("#s12-c3", { opacity: 0, duration: 0.22 }, 9.48);
+    window.__timelines["s12"] = tl;
+  </script>
+</template>

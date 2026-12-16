@@ -1,0 +1,67 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; background: #000; }
+    #s11-v { width: 1920px; height: 1080px; object-fit: contain; background: #000; }
+    #s11-top {
+      position: absolute; left: 0; right: 0; top: 0; height: 150px;
+      background: linear-gradient(180deg, rgba(5,7,12,0.94) 0%, rgba(5,7,12,0.55) 55%, rgba(5,7,12,0) 100%);
+    }
+    #s11-bot {
+      position: absolute; left: 0; right: 0; bottom: 0; height: 250px;
+      background: linear-gradient(0deg, rgba(5,7,12,0.96) 0%, rgba(5,7,12,0.5) 50%, rgba(5,7,12,0) 100%);
+    }
+    #s11-head { position: absolute; left: 132px; top: 62px; display: flex; align-items: center; gap: 22px; }
+    #s11-kicker { color: #93a1b6; margin: 0; }
+    #s11-h { font-size: 40px; font-weight: 700; letter-spacing: -0.01em; }
+    #s11-rec { display: flex; align-items: center; gap: 10px; margin-left: 8px; }
+    #s11-dot { width: 12px; height: 12px; border-radius: 50%; background: #ff5a52; box-shadow: 0 0 16px rgba(255,90,82,0.9); }
+    #s11-rect { font-family: var(--mono); font-size: 19px; color: #ff8f89; letter-spacing: 0.18em; }
+    #s11-timecode { font-family: var(--mono); font-size: 20px; color: #8296ad; letter-spacing: 0.12em; margin-left: 6px; }
+    #s11-hint {
+      position: absolute; right: 132px; top: 74px; font-family: var(--mono); font-size: 19px;
+      color: #7f8da2; letter-spacing: 0.1em;
+    }
+    #s11-edge { position: absolute; inset: 0; border: 1px solid rgba(78,161,255,0.18); pointer-events: none; }
+  </style>
+  <div id="root" data-composition-id="s11" data-width="1920" data-height="1080">
+    <video id="s11-v" class="clip" data-start="0" data-duration="18.0" data-media-start="8" data-track-index="0" src="assets/video/live.mp4" muted playsinline></video>
+    <div id="s11-top"></div>
+    <div id="s11-bot"></div>
+    <div id="s11-head">
+      <div id="s11-kicker" class="kicker" data-layout-ignore="true">LIVE</div>
+      <div id="s11-h">现场：命令在跑，画布在变</div>
+      <div id="s11-rec" data-layout-ignore="true"><span id="s11-dot"></span><span id="s11-rect">REC</span></div>
+      <div id="s11-timecode" data-layout-ignore="true">00:18</div>
+    </div>
+    <div id="s11-hint" data-layout-ignore="true">无鼠标绘制 · 全程命令行驱动</div>
+    <div id="s11-edge"></div>
+    <div id="s11-cap" class="cap">
+      <div id="s11-c1" class="cue">现在看现场</div>
+      <div id="s11-c2" class="cue">命令在跑，画布同时在变</div>
+      <div id="s11-c3" class="cue">原理图建好，器件逐个落上去</div>
+      <div id="s11-c4" class="cue">然后新建 PCB，再放器件</div>
+      <div id="s11-c5" class="cue">全程没有一次鼠标绘制</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s11-top", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 0);
+    tl.fromTo("#s11-bot", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 0);
+    tl.fromTo("#s11-kicker", { opacity: 0, x: -12 }, { opacity: 1, x: 0, duration: 0.55 }, 0.2);
+    tl.fromTo("#s11-h", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.75, ease: "power2.out" }, 0.35);
+    tl.fromTo("#s11-rec", { opacity: 0 }, { opacity: 1, duration: 0.5 }, 0.9);
+    tl.fromTo("#s11-dot", { opacity: 1 }, { opacity: 0.25, duration: 0.9, yoyo: true, repeat: 9, ease: "sine.inOut" }, 1.0);
+    tl.fromTo("#s11-hint", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 1.2);
+    tl.fromTo("#s11-c1", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 0.30);
+    tl.to("#s11-c1", { opacity: 0, duration: 0.22 }, 2.38);
+    tl.fromTo("#s11-c2", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 2.70);
+    tl.to("#s11-c2", { opacity: 0, duration: 0.22 }, 6.18);
+    tl.fromTo("#s11-c3", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 6.50);
+    tl.to("#s11-c3", { opacity: 0, duration: 0.22 }, 10.18);
+    tl.fromTo("#s11-c4", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 10.50);
+    tl.to("#s11-c4", { opacity: 0, duration: 0.22 }, 13.58);
+    tl.fromTo("#s11-c5", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 13.90);
+    tl.to("#s11-c5", { opacity: 0, duration: 0.22 }, 17.58);
+    window.__timelines["s11"] = tl;
+  </script>
+</template>

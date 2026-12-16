@@ -1,0 +1,60 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    .shot img { filter: brightness(0.94) contrast(1.04); }
+    #s13-shot { left: 96px; top: 214px; width: 792px; height: 727px; }
+    #s13-right { position: absolute; left: 962px; top: 258px; width: 780px; }
+    #s13-h { margin: 20px 0 22px; font-size: 58px; }
+    #s13-rule { width: 0; margin-bottom: 26px; }
+    #s13-chip {
+      position: absolute; left: 962px; top: 600px; padding: 14px 22px; border-radius: 12px;
+      border: 1px solid rgba(78,161,255,0.4); background: rgba(12,22,38,0.8);
+      font-family: var(--mono); font-size: 28px; color: #9fc4f0; letter-spacing: 0.06em;
+    }
+    #s13-chip b { color: #fff; font-weight: 700; }
+    #s13-flow { position: absolute; left: 962px; top: 690px; display: flex; align-items: center; gap: 18px; font-size: 28px; color: #9fb2c8; }
+    #s13-flow .ar { color: rgba(78,161,255,0.55); }
+    #s13-area { position: absolute; left: 108px; top: 132px; font-family: var(--mono); font-size: 20px; letter-spacing: 0.24em; color: #6b7f96; }
+  </style>
+  <div id="root" data-composition-id="s13" data-width="1920" data-height="1080">
+    <div id="s13-shot" class="shot" data-layout-allow-overflow="true">
+      <img id="s13-img" src="assets/img/sch-timing.png" alt="schematic timing section" />
+    </div>
+    <div id="s13-right" class="stage">
+      <div id="s13-kicker" class="kicker" data-layout-ignore="true">SCHEMATIC · TIMING</div>
+      <div id="s13-h" class="h2">定时与驱动</div>
+      <div id="s13-rule" class="rule" style="width:200px"></div>
+      <div id="s13-lead" class="lead" style="font-size:28px">核心是那颗 555 定时器：阻容网络决定节奏，MOS 管驱动 LED。</div>
+    </div>
+    <div id="s13-chip">NE555 · <b>呼吸节奏</b></div>
+    <div id="s13-flow">
+      <span>555</span><span class="ar">→</span><span>RC</span><span class="ar">→</span><span>MOS</span><span class="ar">→</span><span>LED</span>
+    </div>
+    <div id="s13-area" data-layout-ignore="true">AREA 2 / 2</div>
+    <div id="s13-idx" class="idx" data-layout-ignore="true" style="top:132px">13 / 20</div>
+    <div id="s13-cap" class="cap">
+      <div id="s13-c1" class="cue">右边是定时与驱动</div>
+      <div id="s13-c2" class="cue">核心是那颗 555 定时器</div>
+      <div id="s13-c3" class="cue">阻容定节奏，MOS 驱动 LED</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s13-shot", { opacity: 0, x: -40, scale: 0.96 }, { opacity: 1, x: 0, scale: 1, duration: 1.0, ease: "power3.out" }, 0.2);
+    tl.fromTo("#s13-img", { scale: 1.0 }, { scale: 1.06, duration: 11.7, ease: "none" }, 0.2);
+    tl.fromTo("#s13-kicker", { opacity: 0, x: 14 }, { opacity: 1, x: 0, duration: 0.55 }, 0.4);
+    tl.fromTo("#s13-h", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.85, ease: "power3.out" }, 0.65);
+    tl.fromTo("#s13-rule", { width: 0, opacity: 0 }, { width: 200, opacity: 1, duration: 0.8, ease: "power2.inOut" }, 1.25);
+    tl.fromTo("#s13-lead", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.7 }, 1.6);
+    tl.fromTo("#s13-chip", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6 }, 3.8);
+    tl.fromTo("#s13-flow", { opacity: 0 }, { opacity: 1, duration: 0.8 }, 7.2);
+    tl.fromTo("#s13-area", { opacity: 0 }, { opacity: 1, duration: 0.6 }, 1.0);
+    tl.fromTo("#s13-c1", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 0.30);
+    tl.to("#s13-c1", { opacity: 0, duration: 0.22 }, 3.18);
+    tl.fromTo("#s13-c2", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 3.50);
+    tl.to("#s13-c2", { opacity: 0, duration: 0.22 }, 6.78);
+    tl.fromTo("#s13-c3", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 7.10);
+    tl.to("#s13-c3", { opacity: 0, duration: 0.22 }, 11.48);
+    window.__timelines["s13"] = tl;
+  </script>
+</template>

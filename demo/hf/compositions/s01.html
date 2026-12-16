@@ -1,0 +1,68 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s01-body { position: absolute; left: 132px; top: 236px; width: 1080px; }
+    #s01-kicker { margin-bottom: 34px; }
+    #s01-h1a { display: block; }
+    #s01-h1b { display: block; }
+    #s01-h1b em { font-style: normal; color: var(--acc); }
+    #s01-rule { width: 0; margin: 40px 0 34px; }
+    #s01-lead { width: 900px; }
+    #s01-tag { margin-top: 44px; }
+    #s01-shot {
+      position: absolute; right: 96px; top: 300px; width: 700px; height: 440px;
+      overflow: hidden; border-radius: 16px; border: 1px solid var(--line);
+      box-shadow: 0 40px 120px rgba(0,0,0,0.7);
+    }
+    #s01-shot img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+    #s01-shot-veil {
+      position: absolute; inset: 0;
+      background: linear-gradient(180deg, rgba(5,7,12,0.15) 0%, rgba(5,7,12,0) 40%, rgba(5,7,12,0.55) 100%);
+    }
+    #s01-scan {
+      position: absolute; left: 0; right: 0; height: 2px; top: 0;
+      background: linear-gradient(90deg, transparent, rgba(120,190,255,0.85), transparent);
+      box-shadow: 0 0 24px rgba(90,170,255,0.8);
+    }
+  </style>
+  <div id="root" data-composition-id="s01" data-width="1920" data-height="1080">
+    <div id="s01-body" class="stage">
+      <div id="s01-kicker" class="kicker" data-layout-ignore="true">嘉立创EDA · AI 硬件工具生态</div>
+      <div id="s01-h1a" class="h1">用 AI 在嘉立创EDA</div>
+      <div id="s01-h1b" class="h1">画一块 <em>555 呼吸灯板</em></div>
+      <div id="s01-rule" class="rule"></div>
+      <div id="s01-lead" class="lead">从一句需求，到可以直接打样的工程。<br />全流程实录，附四条可核验证据。</div>
+      <div id="s01-tag" class="tag" data-layout-ignore="true">#嘉立创EDA AI生态热身赛</div>
+    </div>
+    <div id="s01-shot" data-layout-allow-overflow="true">
+      <img id="s01-img" src="assets/img/board-pcb.png" alt="555 breath LED board" />
+      <div id="s01-shot-veil"></div>
+      <div id="s01-scan"></div>
+    </div>
+    <div id="s01-idx" class="idx" data-layout-ignore="true">01 / 20</div>
+    <div id="s01-cap" class="cap">
+      <div id="s01-c1" class="cue">AI 在嘉立创EDA 画的 555 呼吸灯板</div>
+      <div id="s01-c2" class="cue">看它从一句需求变成能打样的工程</div>
+      <div id="s01-c3" class="cue">附四条可核验证据</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s01-kicker", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 0.15);
+    tl.fromTo("#s01-h1a", { y: 26 }, { y: 0, duration: 0.72, ease: "power3.out" }, 0);
+    tl.fromTo("#s01-h1b", { y: 26 }, { y: 0, duration: 0.72, ease: "power3.out" }, 0.28);
+    tl.fromTo("#s01-rule", { width: 0, opacity: 0 }, { width: 320, opacity: 1, duration: 1.0, ease: "power2.inOut" }, 1.9);
+    tl.fromTo("#s01-lead", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.8, ease: "power2.out" }, 2.4);
+    tl.fromTo("#s01-tag", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.7, ease: "power2.out" }, 3.2);
+    tl.fromTo("#s01-shot", { opacity: 0, x: 40, scale: 0.97 }, { opacity: 1, x: 0, scale: 1, duration: 1.1, ease: "power3.out" }, 1.6);
+    tl.fromTo("#s01-img", { scale: 1.0 }, { scale: 1.07, duration: 13.0, ease: "none" }, 1.6);
+    tl.fromTo("#s01-scan", { y: 0, opacity: 0 }, { y: 440, opacity: 1, duration: 2.6, ease: "none" }, 2.4);
+    tl.fromTo("#s01-c1", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 0.60);
+    tl.to("#s01-c1", { opacity: 0, duration: 0.22 }, 5.98);
+    tl.fromTo("#s01-c2", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 6.40);
+    tl.to("#s01-c2", { opacity: 0, duration: 0.22 }, 11.08);
+    tl.fromTo("#s01-c3", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 11.50);
+    tl.to("#s01-c3", { opacity: 0, duration: 0.22 }, 12.98);
+    window.__timelines["s01"] = tl;
+  </script>
+</template>

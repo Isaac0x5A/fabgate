@@ -1,0 +1,68 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s17-left { position: absolute; left: 132px; top: 268px; width: 700px; }
+    #s17-h { margin: 20px 0 26px; font-size: 62px; line-height: 1.24; }
+    #s17-h em { font-style: normal; color: var(--acc); }
+    #s17-rule { width: 0; margin-bottom: 28px; }
+    #s17-cmd {
+      position: absolute; left: 132px; top: 690px; font-family: var(--mono); font-size: 28px;
+      color: #8fd6a8; background: rgba(6,12,20,0.8); border: 1px solid rgba(78,161,255,0.26);
+      border-radius: 10px; padding: 16px 22px;
+    }
+    #s17-cmd b { color: #7f92a8; font-weight: 400; }
+    #s17-panel { position: absolute; left: 902px; top: 208px; width: 900px; height: 648px; padding: 30px 34px; }
+    #s17-panel .ph { font-family: var(--mono); font-size: 18px; letter-spacing: 0.2em; color: #7f92a8; margin-bottom: 22px; }
+    #s17-panel .r { display: flex; align-items: center; gap: 18px; padding: 15px 0; border-bottom: 1px solid rgba(78,161,255,0.08); }
+    #s17-panel .code { font-family: var(--mono); font-size: 20px; color: #7fb6ff; width: 62px; }
+    #s17-panel .txt { font-size: 28px; color: #c5d4e8; }
+    #s17-panel .ok { margin-left: auto; width: 9px; height: 9px; border-radius: 50%; background: #4ea1ff; box-shadow: 0 0 14px rgba(78,161,255,0.9); }
+  </style>
+  <div id="root" data-composition-id="s17" data-width="1920" data-height="1080">
+    <div id="s17-left" class="stage">
+      <div id="s17-kicker" class="kicker" data-layout-ignore="true">TOOL</div>
+      <div id="s17-h" class="h2">所以我们做了<br /><em>FabGate</em></div>
+      <div id="s17-rule" class="rule" style="width:220px"></div>
+      <div id="s17-lead" class="lead" style="font-size:28px">发板前闸门：真实导出三件套，<br />再交叉核验位号、封装、数量与贴片角度。</div>
+    </div>
+    <div id="s17-cmd"><b>$</b> node src/cli.mjs check &lt;工程&gt;</div>
+    <div id="s17-panel" class="codebox">
+      <div class="ph" data-layout-ignore="true">CHECK RULES</div>
+      <div id="s17-r0" class="r"><span class="code" data-layout-ignore="true">V0</span><span class="txt">位号是否已标注</span><span class="ok"></span></div>
+      <div id="s17-r1" class="r"><span class="code" data-layout-ignore="true">V1</span><span class="txt">位号三方对齐（含工程意图）</span><span class="ok"></span></div>
+      <div id="s17-r2" class="r"><span class="code" data-layout-ignore="true">V2</span><span class="txt">封装名一致 / 位号冲突</span><span class="ok"></span></div>
+      <div id="s17-r3" class="r"><span class="code" data-layout-ignore="true">V3</span><span class="txt">料号数量与贴装实例一致</span><span class="ok"></span></div>
+      <div id="s17-r4" class="r"><span class="code" data-layout-ignore="true">V4</span><span class="txt">贴片角度与极性件规则</span><span class="ok"></span></div>
+      <div id="s17-r5" class="r"><span class="code" data-layout-ignore="true">V6</span><span class="txt">Add into BOM / Convert to PCB 违例</span><span class="ok"></span></div>
+    </div>
+    <div id="s17-idx" class="idx" data-layout-ignore="true">17 / 20</div>
+    <div id="s17-cap" class="cap">
+      <div id="s17-c1" class="cue">所以我们做了 FabGate</div>
+      <div id="s17-c2" class="cue">发板前闸门</div>
+      <div id="s17-c3" class="cue">真实导出三件套，再交叉核验</div>
+      <div id="s17-c4" class="cue">位号、封装、数量、贴片角度</div>
+      <div id="s17-c5" class="cue">逐项过一遍</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s17-kicker", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.55 }, 0);
+    tl.fromTo("#s17-h", { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.85, ease: "power3.out" }, 0.2);
+    tl.fromTo("#s17-rule", { width: 0, opacity: 0 }, { width: 220, opacity: 1, duration: 0.8, ease: "power2.inOut" }, 0.85);
+    tl.fromTo("#s17-lead", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.7 }, 1.2);
+    tl.fromTo("#s17-cmd", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6 }, 4.6);
+    tl.fromTo("#s17-panel", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" }, 0.4);
+    tl.fromTo("#s17-panel .r", { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.42, stagger: 0.95, ease: "power2.out" }, 5.2);
+    tl.fromTo("#s17-c1", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 0.30);
+    tl.to("#s17-c1", { opacity: 0, duration: 0.22 }, 3.38);
+    tl.fromTo("#s17-c2", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 3.70);
+    tl.to("#s17-c2", { opacity: 0, duration: 0.22 }, 5.58);
+    tl.fromTo("#s17-c3", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 5.90);
+    tl.to("#s17-c3", { opacity: 0, duration: 0.22 }, 9.38);
+    tl.fromTo("#s17-c4", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 9.70);
+    tl.to("#s17-c4", { opacity: 0, duration: 0.22 }, 13.58);
+    tl.fromTo("#s17-c5", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 13.90);
+    tl.to("#s17-c5", { opacity: 0, duration: 0.22 }, 17.18);
+    window.__timelines["s17"] = tl;
+  </script>
+</template>

@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; }
+    #s04-wrap { position: absolute; left: 132px; right: 132px; top: 210px; }
+    #s04-q { position: absolute; left: -18px; top: -96px; font-size: 190px; line-height: 1; color: rgba(78,161,255,0.22); font-family: Georgia, serif; }
+    #s04-h { margin-top: 44px; font-size: 78px; }
+    #s04-lead { margin-top: 34px; font-size: 40px; line-height: 1.7; color: #c3d2e6; }
+    #s04-tags { position: absolute; left: 132px; top: 700px; display: flex; gap: 18px; }
+    #s04-tags .tag { font-size: 27px; padding: 11px 26px; }
+  </style>
+  <div id="root" data-composition-id="s04" data-width="1920" data-height="1080">
+    <div id="s04-wrap" class="stage">
+      <div id="s04-q">“</div>
+      <div id="s04-kicker" class="kicker" data-layout-ignore="true">REQUIREMENT</div>
+      <div id="s04-h" class="h1">最初的需求，只有一句话</div>
+      <div id="s04-lead" class="lead">做一块锂电池供电、Type-C 充电的 555 呼吸灯板，<br />要能直接打样。</div>
+    </div>
+    <div id="s04-tags" data-layout-ignore="true">
+      <div id="s04-t1" class="tag">锂电池供电</div>
+      <div id="s04-t2" class="tag">Type-C 充电</div>
+      <div id="s04-t3" class="tag">555 定时器</div>
+      <div id="s04-t4" class="tag">可直接打样</div>
+    </div>
+    <div id="s04-idx" class="idx" data-layout-ignore="true">04 / 20</div>
+    <div id="s04-cap" class="cap">
+      <div id="s04-c1" class="cue">最初的需求只有一句话</div>
+      <div id="s04-c2" class="cue">锂电池供电、Type-C 充电的 555 呼吸灯</div>
+      <div id="s04-c3" class="cue">要能直接打样</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#s04-q", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 0);
+    tl.fromTo("#s04-kicker", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.6, ease: "power2.out" }, 0.35);
+    tl.fromTo("#s04-h", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.9, ease: "power3.out" }, 0.65);
+    tl.fromTo("#s04-lead", { opacity: 0, y: 18 }, { opacity: 1, y: 0, duration: 0.9, ease: "power2.out" }, 1.6);
+    tl.fromTo("#s04-t1", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45 }, 2.6);
+    tl.fromTo("#s04-t2", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45 }, 2.9);
+    tl.fromTo("#s04-t3", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45 }, 3.2);
+    tl.fromTo("#s04-t4", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.45 }, 3.5);
+    tl.fromTo("#s04-c1", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 0.30);
+    tl.to("#s04-c1", { opacity: 0, duration: 0.22 }, 2.98);
+    tl.fromTo("#s04-c2", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 3.30);
+    tl.to("#s04-c2", { opacity: 0, duration: 0.22 }, 7.18);
+    tl.fromTo("#s04-c3", { opacity: 0, y: 8 }, { opacity: 1, y: 0, duration: 0.28, ease: "power2.out" }, 7.50);
+    tl.to("#s04-c3", { opacity: 0, duration: 0.22 }, 9.88);
+    window.__timelines["s04"] = tl;
+  </script>
+</template>
