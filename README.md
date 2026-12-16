@@ -4,6 +4,7 @@
 
 > 参赛项目：嘉立创EDA「AI驱动硬件开发工具生态热身赛」· 工具生态赛道
 > 话题：#嘉立创EDA AI生态热身赛
+> 仓库：https://github.com/Isaac0x5A/fabgate
 
 ---
 
