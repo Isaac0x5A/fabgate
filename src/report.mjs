@@ -154,6 +154,7 @@ export function toJson(result, model, meta) {
       netComponents: model.netlist.components.length
     },
     summary: result.summary,
+    ...(result.boards ? { boards: result.boards } : {}),
     issues: result.issues
   }, null, 2);
 }

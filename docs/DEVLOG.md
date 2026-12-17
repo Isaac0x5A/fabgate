@@ -95,3 +95,17 @@
   - `check` 对 555 工程副本：0 错 2 警（空图页/空板提示 + D2 角度 270° LED 可疑），V2 网表侧比对 28 个位号。
   - 发现：GUI 已打开同一工程时，CLI 新 headless 会话 `waitForDocumentReady` 返回 false（图页/PCB 未就绪）；关闭 GUI 占用或对工程副本跑即可，已写入 README 前提 4。
 - **未做**：多 Board 工程按板分组（当前多板合并、板框按并集）；多厂商模型兼容性验证表；README 演示视频链接待发布后补。
+
+### 同日晚些时候：多 Board 分组 + `explain` + 兼容性验证表
+
+- **多 Board 按板分组**（`src/cli.mjs`、`src/checks.mjs`）：`check` 对每块有器件的 PCB 组装 `{name, pnp, outline, components}`，超过 1 块板时走 `runMultiBoard`，逐板重跑 V0–V6 并给每条 issue 打 `[板名]` 标签；JSON 增加 `boards: [{name, verdict, summary}]`。555 工程实测：`[PCB3]` 与 `[PCB3_1]` 分组输出（PCB3 的 D2 270° 告警只在 PCB3 报；PCB3_1 全过）。
+- **`fabgate explain`**（`src/explain.mjs` + `src/cli.mjs`）：核验结果压缩 JSON → OpenAI Chat Completions 兼容端点 → 中文整改清单；预设 deepseek/qwen/moonshot/zhipu/minimax，支持 `--model/--base-url/--api-key-env/--api-key`；核心核验保持纯规则零网络。
+  - 故障样例 `cases/fixtures/broken/`（V3 Quantity C1/C5=3≠2、V4 R1=45°、V4 D2=90° 可疑）。
+  - 实测通过：DeepSeek 官方 `deepseek-flash`（tokens 810/363）、渠道网关 `deepseek-v4.1-flash-261017`（tokens 810/421），均准确点名 C1/C5、R1、D2 并给出不可发板结论；记录见 `docs/COMPAT.md`。
+  - 本机没有其他厂商 Key，qwen/moonshot/zhipu/minimax 仅内置预设、标注「待 Key 实测」。
+- **测试**：`cases/run.mjs` 增至 12 个场景（新增 case-multiboard、case-explain-mock 本地 mock HTTP 端点，CI 无 Key 可跑）；`npm test` 全绿。
+
+### 推送说明
+
+- `.github/workflows/test.yml`（CI）已在本地写好（12 案例 + 两份离线 verify），但当前 HTTPS 凭据的 Personal Access Token 没有 `workflow` 权限，GitHub 拒绝推送 workflow 文件；文件保留在工作区未入库，待网页端手动添加或换带 `workflow` 权限的 PAT 后补交。
+- 网络：本机 DNS 把 `github.com` 解析到不可达的 `20.247.166.64`，实测 `140.82.113.4:443` 可达；本次用本地临时 CONNECT 隧道（`out/_tmp_connect_proxy.mjs`，仅转发到该 IP）配合 `http.sslBackend=schannel` 完成推送。

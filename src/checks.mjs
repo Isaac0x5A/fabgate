@@ -72,6 +72,9 @@ export function verdictOf(issues) {
 }
 
 export function runChecks(model, options = {}) {
+  if (Array.isArray(model.boards) && model.boards.length > 1) {
+    return runMultiBoard(model, options);
+  }
   const issues = [];
   const rules = options.rules || model.rules || DEFAULT_ANGLE_RULES;
   const hasNetlist = Boolean(model.netlist && Array.isArray(model.netlist.components) && model.netlist.components.length > 0);
@@ -105,6 +108,32 @@ export function runChecks(model, options = {}) {
     summary: summarize(issues),
     verdict: verdictOf(issues),
     sets: { bom: bomSet.size, pnp: pnpSet.size, net: netSet.size }
+  };
+}
+
+function runMultiBoard(model, options) {
+  const issues = [];
+  const boards = [];
+  for (const b of model.boards) {
+    const sub = Object.assign({}, model, {
+      boards: undefined,
+      pnp: b.pnp,
+      outlines: b.outline ? [b.outline] : [],
+      pcbComponents: b.components || []
+    });
+    const r = runChecks(sub, options);
+    for (const it of r.issues) {
+      issues.push(Object.assign({}, it, { board: b.name, message: `[${b.name}] ${it.message}` }));
+    }
+    boards.push({ name: b.name, verdict: r.verdict, summary: r.summary });
+  }
+  const summary = summarize(issues);
+  return {
+    issues,
+    summary,
+    verdict: verdictOf(issues),
+    sets: { boards: model.boards.length },
+    boards
   };
 }
 

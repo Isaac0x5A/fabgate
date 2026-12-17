@@ -15,6 +15,7 @@ FabGate 发板前闸门
 用法:
   fabgate check <工程路径> [选项]
   fabgate verify --bom <文件> --pnp <文件> [--netlist <文件>] [选项]
+  fabgate explain --bom <文件> --pnp <文件> [选项]   核验后调用大模型生成整改建议
   fabgate mcp         以 MCP stdio 服务器运行（供 AI Agent 调用 fabgate_verify）
 
 选项:
@@ -31,6 +32,11 @@ FabGate 发板前闸门
   --edge-margin <mm>     板框外扩余量（mm），默认 0
   --strict               有检查被跳过（INCOMPLETE）也以退出码 1 结束
   --name <名称>          verify 用，报告里显示的工程名
+  --provider <厂商>      explain 用：deepseek/qwen/moonshot/zhipu/minimax，默认 deepseek
+  --model <模型名>       explain 用，覆盖厂商默认模型
+  --base-url <地址>      explain 用，覆盖厂商默认 OpenAI 兼容地址
+  --api-key-env <变量>   explain 用，读取密钥的环境变量名（默认取厂商预设，如 DEEPSEEK_API_KEY）
+  --api-key <密钥>       explain 用，直接传密钥（不推荐，优先用环境变量）
   --help                 显示本帮助
 
 退出码:
@@ -55,7 +61,12 @@ function parseArgs(argv) {
     components: null,
     rules: null,
     edgeMargin: 0,
-    strict: false
+    strict: false,
+    provider: null,
+    model: null,
+    baseUrl: null,
+    apiKeyEnv: null,
+    apiKey: null
   };
   const rest = argv.slice(2);
   for (let i = 0; i < rest.length; i++) {
@@ -73,6 +84,11 @@ function parseArgs(argv) {
     if (a === '--components') { opts.components = rest[++i]; continue; }
     if (a === '--rules') { opts.rules = rest[++i]; continue; }
     if (a === '--edge-margin') { opts.edgeMargin = Number(rest[++i]) || 0; continue; }
+    if (a === '--provider') { opts.provider = rest[++i]; continue; }
+    if (a === '--model') { opts.model = rest[++i]; continue; }
+    if (a === '--base-url') { opts.baseUrl = rest[++i]; continue; }
+    if (a === '--api-key-env') { opts.apiKeyEnv = rest[++i]; continue; }
+    if (a === '--api-key') { opts.apiKey = rest[++i]; continue; }
     if (a === '--name') { opts.name = rest[++i]; continue; }
     if (!opts.command) { opts.command = a; continue; }
     if (!opts.project) { opts.project = a; continue; }
@@ -278,6 +294,29 @@ function runCheck(opts) {
   }
 
   const model = { bom, pnp, netlist, outlines, pcbComponents };
+
+  // 多 Board 工程：按 PCB 分组（各自 PnP + 各自板框 + 各自元件清单），逐板核验并打上 [板名] 标签。
+  const pnpMetas = (collected.pnps || []).filter((p) => p.saved).map((p) => ({ pcb: p.pcb, path: p.path }));
+  const boards = [];
+  for (const meta of pnpMetas) {
+    try {
+      const boardPnp = loadPnp([meta.path]);
+      if (boardPnp.entries.length > 0) {
+        boards.push({
+          name: meta.pcb || path.basename(meta.path),
+          pnp: boardPnp,
+          outline: outlines.find((o) => o.pcb === meta.pcb) || null,
+          components: pcbComponents.filter((c) => c.pcb === meta.pcb)
+        });
+      }
+    } catch (e) {
+      extraWarnings.push(`板 ${meta.pcb} 的坐标解析失败：${e.message}`);
+    }
+  }
+  if (boards.length > 1) {
+    model.boards = boards;
+  }
+
   const result = runChecks(model, { edgeMarginMm: opts.edgeMargin });
 
   emit(result, model, {
@@ -287,6 +326,43 @@ function runCheck(opts) {
     netPages: netlistTexts.map((n) => n.page),
     warnings: [...bom.warnings, ...pnp.warnings, ...netlist.warnings, ...(collected.errors || []), ...extraWarnings]
   }, opts);
+}
+
+async function runExplain(opts) {
+  const explain = await import('./explain.mjs');
+  let out;
+  try {
+    out = await explain.explainWithModel({
+      bom: opts.bom,
+      pnp: opts.pnp,
+      netlist: opts.netlist,
+      outline: opts.outline,
+      components: opts.components,
+      rules: opts.rules,
+      edge_margin_mm: opts.edgeMargin,
+      name: opts.name
+    }, {
+      provider: opts.provider,
+      model: opts.model,
+      baseUrl: opts.baseUrl,
+      apiKeyEnv: opts.apiKeyEnv,
+      apiKey: opts.apiKey
+    });
+  } catch (e) {
+    fail(`explain 失败：${e && e.message ? e.message : e}`);
+  }
+  if (opts.json) {
+    process.stdout.write(JSON.stringify(out, null, 2) + '\n');
+  } else {
+    process.stdout.write('\nFabGate explain — 模型整改建议\n');
+    process.stdout.write('='.repeat(46) + '\n');
+    process.stdout.write(`厂商 ${out.provider} · 模型 ${out.model} · 核验结论 ${out.verdict}\n\n`);
+    process.stdout.write(out.suggestion + '\n\n');
+    if (out.usage) {
+      process.stdout.write(`tokens: prompt ${out.usage.prompt_tokens ?? '?'} / completion ${out.usage.completion_tokens ?? '?'}\n`);
+    }
+  }
+  process.exit(0);
 }
 
 async function main() {
@@ -301,6 +377,7 @@ async function main() {
   }
   if (opts.command === 'check') { runCheck(opts); return; }
   if (opts.command === 'verify') { runVerify(opts); return; }
+  if (opts.command === 'explain') { await runExplain(opts); return; }
   if (opts.command === 'mcp') {
     const mcp = await import('./mcp.mjs');
     mcp.startMcp();

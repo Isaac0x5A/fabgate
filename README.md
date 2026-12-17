@@ -46,7 +46,7 @@ FabGate 比较的是**工程 ↔ 即将交付的生产包**是否自洽，并叠
 | V4 | 角度可疑 | 极性元件角度超出规则表（`--rules` 可换表） | 报“疑似极性翻转” |
 | V5 | 板外坐标 | PnP 的 `Mid X/Y`（mm）与板框外接矩形比对（支持 `--edge-margin`） | 报出落在板外的位号 |
 | V6 | 工程意图 | 网表 `Add into BOM` / `Convert to PCB` 与生产包实际内容双向核对 | 有坐标无 BOM、有 BOM 无坐标都报出 |
-| V7 | 案例可复现 | `npm test` 一条命令跑 10 个案例（精确断言错误/警告检查集合与 verdict） | 全部通过；缺输入时 verdict = `INCOMPLETE` 而非误报 |
+| V7 | 案例可复现 | `npm test` 一条命令跑 12 个案例（精确断言错误/警告检查集合与 verdict） | 全部通过；缺输入时 verdict = `INCOMPLETE` 而非误报 |
 
 ---
 
@@ -135,23 +135,38 @@ npm test
 }
 ```
 
+**模型整改建议（explain，可选层）**：核验结果交给大模型生成中文整改清单（核心核验仍为纯规则、零网络，结论不受模型影响）。
+
+```bash
+# DeepSeek（默认 provider）；其它厂商：qwen / moonshot / zhipu / minimax，或 --base-url 任意 OpenAI 兼容端点
+DEEPSEEK_API_KEY=sk-... node src/cli.mjs explain \
+  --bom cases/fixtures/broken/bom.csv --pnp cases/fixtures/broken/pnp.csv \
+  --netlist cases/fixtures/broken/netlist.json --outline cases/fixtures/broken/outline.json \
+  --components cases/fixtures/broken/pcb_components.json \
+  --provider deepseek --model deepseek-flash
+```
+
+多厂商实测记录（模型名/版本/命令/样例/结果）见 [`docs/COMPAT.md`](docs/COMPAT.md)。
+
 ---
 
 ## 目录结构
 
 ```
 fabgate/
-├─ docs/                # 格式与接口的实测记录 + DEVLOG
-├─ src/                 # 采集器 + 解析 + 核验引擎 + CLI + MCP
+├─ docs/                # 格式与接口的实测记录 + DEVLOG + COMPAT.md（多厂商模型验证）
+├─ src/                 # 采集器 + 解析 + 核验引擎 + CLI + MCP + explain
 │  ├─ collector.js      # 在编辑器命令空间里执行的采集脚本（BOM/PnP/网表/板框/元件清单）
-│  ├─ cli.mjs           # check / verify / mcp 三个入口
+│  ├─ cli.mjs           # check / verify / explain / mcp 四个入口
 │  ├─ mcp.mjs           # MCP stdio 服务器（工具 fabgate_verify）
+│  ├─ explain.mjs       # 可选 AI 层：核验结果 → 大模型中文整改清单（OpenAI 兼容）
 │  ├─ parse.mjs         # UTF-16LE / 制表符 / 单位 / 位号切分 / 板框与元件清单解析
-│  ├─ checks.mjs        # V0–V6 核验规则 + verdict
+│  ├─ checks.mjs        # V0–V6 核验规则 + verdict + 多 Board 分组
 │  └─ report.mjs        # 文本与 JSON 报告（schemaVersion 1.1）
 ├─ cases/
 │  ├─ fixtures/pass/    # 来自真实工程（555 呼吸灯）的导出快照：bom/pnp/netlist/outline/pcb_components
-│  └─ run.mjs           # 10 个案例（精确断言）
+│  ├─ fixtures/broken/  # 故障样例（V3 数量错 + V4 角度错 + V4 极性可疑），供 explain / 兼容性验证
+│  └─ run.mjs           # 12 个案例（精确断言）
 ├─ .github/workflows/test.yml  # CI：npm test + verify 冒烟（含无网表 INCOMPLETE 用例）
 ├─ tools/probe/         # 早期可行性探针（保留真实开发过程）
 ├─ LICENSE              # MIT
@@ -162,7 +177,7 @@ fabgate/
 
 ## 案例
 
-`npm test`（即 `node cases/run.mjs`）一次跑 10 个场景，每个场景都**精确断言**错误检查集合、警告检查集合与 `verdict`：
+`npm test`（即 `node cases/run.mjs`）一次跑 12 个场景，每个场景都**精确断言**错误检查集合、警告检查集合与 `verdict`：
 
 | 案例 | 构造方式 | 预期 |
 |---|---|---|
@@ -176,6 +191,8 @@ fabgate/
 | case-board-outside | 板框缩到 20×20mm | 仅 `V5` |
 | case-no-outline | 不提供板框 | 0 错，跳过 `V5`，`verdict=INCOMPLETE` |
 | case-margin | 板框左边界切掉最左位号 0.3mm | margin=0 报 `V5`；`edgeMargin=1` 放行 |
+| case-multiboard | 两块板（B1 正常 / B2 板框缩小） | 只报 `[B2]` 的 `V5`，分板结论 B1 PASS / B2 FAIL |
+| case-explain-mock | 本地 mock OpenAI 兼容端点 | `explain` 请求体与返回解析正确（CI 无 Key 也能跑） |
 
 > 断言的是“命中哪条检查 + 结论”，而不是“打印了什么”，所以案例不会因为报告措辞变化而失效。
 
@@ -194,9 +211,11 @@ fabgate/
 - [x] **10 个可运行案例 + 精确断言 + GitHub Actions CI**（2026-12-17）
 - [x] **MCP stdio 服务器**（`fabgate mcp` / 工具 `fabgate_verify`）（2026-12-17）
 - [x] MIT LICENSE、JSON 输出 `verdict/schemaVersion/toolVersion`（2026-12-17）
+- [x] **多 Board 工程按板分组比对**：各自 PnP + 各自板框 + 各自元件清单，逐板核验并打 `[板名]` 标签（2026-12-17）
+- [x] **`fabgate explain`**：OpenAI 兼容大模型生成中文整改清单；DeepSeek 官方 `deepseek-flash` 与渠道 `deepseek-v4.1-flash-261017` 实测通过（2026-12-17），记录见 [`docs/COMPAT.md`](docs/COMPAT.md)
+- [x] 12 个案例（含多板分组与 mock explain）
 - [x] 演示视频成片（20 页脚本 + 实拍；发布后补链接）
-- [ ] 多 Board 工程按板分组比对（当前多块 PCB 的位号/坐标合并后按板框并集判断）
-- [ ] 多厂商模型兼容性验证表（比赛「兼容性加分」项，待接模型）
+- [ ] 更多模型厂商实测（预设已内置 qwen / moonshot / zhipu / minimax，待对应 API Key）
 
 ---
 
@@ -204,5 +223,6 @@ fabgate/
 
 - 本项目只做**文件间一致性**核对，不判断电路设计是否正确，不替代 ERC/DRC/DFM。
 - 角度检查基于可配置规则表（`src/checks.mjs` 的 `DEFAULT_ANGLE_RULES` 或 `--rules`），是**可疑提示**而非确定结论。
-- V5 只检查器件原点是否落在板框外接矩形内，不判断器件本体是否越边（连接器悬边属正常）；板框为多块 PCB 时按并集判断。
+- V5 只检查器件原点是否落在板框外接矩形内，不判断器件本体是否越边（连接器悬边属正常）；单板模式下多块 PCB 板框按并集判断，多板模式按板分组各自判断。
+- `explain` 的整改建议由大模型生成，仅供参考，不改变确定性核验结论（`verdict` 只由规则引擎给出）。
 - 所有数据均来自真实调用编辑器导出，不含任何预设或伪造结果。

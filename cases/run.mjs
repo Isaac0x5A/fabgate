@@ -215,8 +215,70 @@ console.log('10) case-margin：板框左边界刚好切掉最左位号 0.3mm，e
   ok(r1.summary.ERROR === 0, `margin=1 时无错误（实际 ${r1.summary.ERROR}）`);
 }
 
+console.log('11) case-multiboard：两块板按板分组，B2 板框缩小 → 只报 [B2] 的 V5');
+{
+  const bomResult = loadBom([path.join(fixtures, 'bom.csv')]);
+  const netlist = loadNetlist([{ page: 'netlist.json', uuid: '', text: passNet }]);
+  const pnpA = loadPnp([path.join(fixtures, 'pnp.csv')]);
+  const pnpB = loadPnp([path.join(fixtures, 'pnp.csv')]);
+  const outlineOk = JSON.parse(passOutline);
+  const outlineSmall = { pcb: 'B2', units: 'mm', minX: 1.524, minY: 5.08, maxX: 20, maxY: 20 };
+  const model = {
+    bom: bomResult,
+    pnp: pnpA,
+    netlist,
+    outlines: [outlineOk],
+    pcbComponents: passComponents,
+    boards: [
+      { name: 'B1', pnp: pnpA, outline: outlineOk, components: passComponents },
+      { name: 'B2', pnp: pnpB, outline: outlineSmall, components: passComponents }
+    ]
+  };
+  const r = runChecks(model);
+  ok(eqSet(errChecks(r), ['V5']), `错误检查项 = [V5]（实际 ${errChecks(r).join(',')}）`);
+  ok(r.summary.ERROR === 1, `错误 1 条（实际 ${r.summary.ERROR}）`);
+  ok(r.issues.some((i) => i.severity === 'ERROR' && i.board === 'B2' && i.message.startsWith('[B2]')), '错误带 [B2] 板名标签');
+  ok(Array.isArray(r.boards) && r.boards.length === 2 && r.boards[0].verdict === 'PASS' && r.boards[1].verdict === 'FAIL', '分板结论：B1 PASS / B2 FAIL');
+}
+
+console.log('12) case-explain-mock：本地 mock OpenAI 兼容端点 → explain 管道可用（不依赖真实 Key）');
+{
+  const http = await import('node:http');
+  const { explainWithModel } = await import('../src/explain.mjs');
+  let seen = null;
+  const server = http.createServer((req, res) => {
+    let body = '';
+    req.on('data', (c) => { body += c; });
+    req.on('end', () => {
+      try { seen = JSON.parse(body); } catch (e) { seen = null; }
+      res.writeHead(200, { 'Content-Type': 'application/json' });
+      res.end(JSON.stringify({
+        model: 'mock-model',
+        choices: [{ message: { content: '- C1、C5：把 Quantity 改为 2\n- R1：角度改回 90° 栅格\n结论：修正后再跑闸门' } }],
+        usage: { prompt_tokens: 10, completion_tokens: 20 }
+      }));
+    });
+  });
+  await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve));
+  const port = server.address().port;
+  const brokenDir = path.join(root, 'cases', 'fixtures', 'broken');
+  const out = await explainWithModel({
+    bom: [path.join(brokenDir, 'bom.csv')],
+    pnp: [path.join(brokenDir, 'pnp.csv')],
+    netlist: [path.join(brokenDir, 'netlist.json')],
+    outline: path.join(brokenDir, 'outline.json'),
+    components: path.join(brokenDir, 'pcb_components.json'),
+    name: 'mock'
+  }, { provider: 'deepseek', model: 'deepseek-flash', baseUrl: `http://127.0.0.1:${port}/v1`, apiKey: 'test-key' });
+  server.close();
+  ok(out.verdict === 'FAIL' && out.suggestion.includes('Quantity'), 'explain 返回整改建议且包含关键位号修正');
+  ok(Boolean(seen && seen.model === 'deepseek-flash' && Array.isArray(seen.messages) && seen.messages.length === 2), '请求体为 OpenAI Chat Completions 格式（model + system/user 两条消息）');
+  const userMsg = seen && seen.messages && seen.messages[1] ? seen.messages[1].content : '';
+  ok(userMsg.includes('V3') && userMsg.includes('V4') && userMsg.includes('R1'), '送给模型的是压缩后的核验 JSON（含 V3/V4 与位号）');
+}
+
 if (failures > 0) {
   console.error(`\n共 ${failures} 条断言失败`);
   process.exit(1);
 }
-console.log('\n全部案例通过（10 个场景）');
+console.log('\n全部案例通过（12 个场景）');

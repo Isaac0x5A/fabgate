@@ -1,0 +1,259 @@
+{
+  "source": "lceda-pro pcb_PrimitiveComponent.getAll()",
+  "pcb": "PCB3_1",
+  "units": "mm",
+  "components": [
+    {
+      "designator": "C1",
+      "footprint": "C0805",
+      "footprintUuid": "60f6ec8bf48e3cdd",
+      "layer": "T",
+      "x": 32.5374,
+      "y": 28.575,
+      "rotation": -90.0
+    },
+    {
+      "designator": "C2",
+      "footprint": "C0805",
+      "footprintUuid": "60f6ec8bf48e3cdd",
+      "layer": "T",
+      "x": 52.07,
+      "y": 23.8252,
+      "rotation": -90.0
+    },
+    {
+      "designator": "C3",
+      "footprint": "C0805",
+      "footprintUuid": "60f6ec8bf48e3cdd",
+      "layer": "T",
+      "x": 52.07,
+      "y": 17.4752,
+      "rotation": -90.0
+    },
+    {
+      "designator": "C4",
+      "footprint": "C0805",
+      "footprintUuid": "60f6ec8bf48e3cdd",
+      "layer": "T",
+      "x": 55.7784,
+      "y": 19.05,
+      "rotation": -90.0
+    },
+    {
+      "designator": "C5",
+      "footprint": "C0805",
+      "footprintUuid": "60f6ec8bf48e3cdd",
+      "layer": "T",
+      "x": 48.0314,
+      "y": 14.2748,
+      "rotation": -90.0
+    },
+    {
+      "designator": "C6",
+      "footprint": "C0805",
+      "footprintUuid": "60f6ec8bf48e3cdd",
+      "layer": "T",
+      "x": 17.3482,
+      "y": 28.575,
+      "rotation": -90.0
+    },
+    {
+      "designator": "C7",
+      "footprint": "C0805",
+      "footprintUuid": "60f6ec8bf48e3cdd",
+      "layer": "T",
+      "x": 26.6446,
+      "y": 15.24,
+      "rotation": -90.0
+    },
+    {
+      "designator": "D1",
+      "footprint": "LED-SMD_L2.0-W1.25-RD_RED",
+      "footprintUuid": "263b33cfbdbd5f02",
+      "layer": "T",
+      "x": 23.5458,
+      "y": 30.1752,
+      "rotation": 0
+    },
+    {
+      "designator": "D2",
+      "footprint": "LED0805-RD",
+      "footprintUuid": "f08a0a5186a09d8f",
+      "layer": "T",
+      "x": 23.5458,
+      "y": 34.29,
+      "rotation": 0
+    },
+    {
+      "designator": "D3",
+      "footprint": "LED-SMD_L2.0-W1.25-RD_RED",
+      "footprintUuid": "263b33cfbdbd5f02",
+      "layer": "T",
+      "x": 58.8772,
+      "y": 34.925,
+      "rotation": 0
+    },
+    {
+      "designator": "J1",
+      "footprint": "USB-C-SMD_TYPE-C-16P-1",
+      "footprintUuid": "4bdbe21ff1ee3a91",
+      "layer": "T",
+      "x": 6.1976,
+      "y": 22.225,
+      "rotation": -90.0
+    },
+    {
+      "designator": "J2",
+      "footprint": "CONN-TH_2P-P2.00_BOSSIE_BX-PH2.0-2PZZ",
+      "footprintUuid": "e01649b7a9ec1301",
+      "layer": "T",
+      "x": 34.0868,
+      "y": 39.6748,
+      "rotation": 0
+    },
+    {
+      "designator": "Q1",
+      "footprint": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR",
+      "footprintUuid": "500cf56a2c97c980",
+      "layer": "T",
+      "x": 37.1856,
+      "y": 20.6248,
+      "rotation": 0
+    },
+    {
+      "designator": "Q2",
+      "footprint": "SOT-23-3_L2.9-W1.3-P1.90-LS2.4-BR",
+      "footprintUuid": "0209453779998829",
+      "layer": "T",
+      "x": 58.2676,
+      "y": 26.9748,
+      "rotation": 0
+    },
+    {
+      "designator": "R1",
+      "footprint": "R0805",
+      "footprintUuid": "40e1a95cbb9059f4",
+      "layer": "T",
+      "x": 12.3952,
+      "y": 19.05,
+      "rotation": 0
+    },
+    {
+      "designator": "R10",
+      "footprint": "R0805",
+      "footprintUuid": "40e1a95cbb9059f4",
+      "layer": "T",
+      "x": 55.7784,
+      "y": 31.75,
+      "rotation": -90.0
+    },
+    {
+      "designator": "R2",
+      "footprint": "R0805",
+      "footprintUuid": "40e1a95cbb9059f4",
+      "layer": "T",
+      "x": 12.3952,
+      "y": 25.4,
+      "rotation": 0
+    },
+    {
+      "designator": "R3",
+      "footprint": "R0805",
+      "footprintUuid": "40e1a95cbb9059f4",
+      "layer": "T",
+      "x": 20.1422,
+      "y": 15.24,
+      "rotation": 90
+    },
+    {
+      "designator": "R4",
+      "footprint": "R0805",
+      "footprintUuid": "40e1a95cbb9059f4",
+      "layer": "T",
+      "x": 29.4386,
+      "y": 30.1752,
+      "rotation": 180
+    },
+    {
+      "designator": "R5",
+      "footprint": "R0805",
+      "footprintUuid": "40e1a95cbb9059f4",
+      "layer": "T",
+      "x": 29.4386,
+      "y": 34.29,
+      "rotation": 180
+    },
+    {
+      "designator": "R6",
+      "footprint": "R0805",
+      "footprintUuid": "40e1a95cbb9059f4",
+      "layer": "T",
+      "x": 32.5374,
+      "y": 31.75,
+      "rotation": -90.0
+    },
+    {
+      "designator": "R7",
+      "footprint": "R0805",
+      "footprintUuid": "40e1a95cbb9059f4",
+      "layer": "T",
+      "x": 44.323,
+      "y": 28.575,
+      "rotation": -90.0
+    },
+    {
+      "designator": "R8",
+      "footprint": "R0805",
+      "footprintUuid": "40e1a95cbb9059f4",
+      "layer": "T",
+      "x": 44.323,
+      "y": 31.75,
+      "rotation": -90.0
+    },
+    {
+      "designator": "R9",
+      "footprint": "R0805",
+      "footprintUuid": "40e1a95cbb9059f4",
+      "layer": "T",
+      "x": 55.7784,
+      "y": 22.225,
+      "rotation": 90
+    },
+    {
+      "designator": "SW1",
+      "footprint": "SW-TH_SS12D00G3",
+      "footprintUuid": "38ef6fbffcf00257",
+      "layer": "T",
+      "x": 41.8338,
+      "y": 36.5252,
+      "rotation": 0
+    },
+    {
+      "designator": "U1",
+      "footprint": "ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP",
+      "footprintUuid": "6625a971f990c257",
+      "layer": "T",
+      "x": 21.6916,
+      "y": 22.225,
+      "rotation": 0
+    },
+    {
+      "designator": "U2",
+      "footprint": "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+      "footprintUuid": "d71d658a3408afbe",
+      "layer": "T",
+      "x": 37.1856,
+      "y": 26.9748,
+      "rotation": 180
+    },
+    {
+      "designator": "U3",
+      "footprint": "SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL",
+      "footprintUuid": "bbfaf1a6875dc869",
+      "layer": "T",
+      "x": 48.0314,
+      "y": 22.225,
+      "rotation": 0
+    }
+  ]
+}
