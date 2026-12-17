@@ -1,12 +1,13 @@
 {
   "name": "fabgate",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "发板前闸门：BOM / 贴片坐标 / 网表 三件套一致性核验器",
   "type": "module",
   "bin": {
     "fabgate": "src/cli.mjs"
   },
   "scripts": {
+    "test": "node cases/run.mjs",
     "check": "node src/cli.mjs"
   },
   "engines": {

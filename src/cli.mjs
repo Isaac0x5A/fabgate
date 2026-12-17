@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
-import { loadBom, loadPnp, loadNetlist } from './parse.mjs';
+import { loadBom, loadPnp, loadNetlist, loadOutlineFile, loadPcbComponentsFile, loadAngleRulesFile } from './parse.mjs';
 import { runChecks } from './checks.mjs';
 import { formatReport, toJson } from './report.mjs';
 
@@ -15,21 +15,27 @@ FabGate 发板前闸门
 用法:
   fabgate check <工程路径> [选项]
   fabgate verify --bom <文件> --pnp <文件> [--netlist <文件>] [选项]
+  fabgate mcp         以 MCP stdio 服务器运行（供 AI Agent 调用 fabgate_verify）
 
 选项:
-  --out <目录>      导出与报告目录，默认 ./.fabgate-out
-  --json            以 JSON 输出完整结果
-  --keep-open       核验结束后不关闭编辑器会话
-  --no-headless     打开可见窗口（默认隐藏渲染）
-  --bom <文件列表>  verify 用，逗号分隔的 BOM 文件
-  --pnp <文件列表>  verify 用，逗号分隔的坐标文件
-  --netlist <文件>  verify 用，逗号分隔的网表 JSON 文件
-  --name <名称>     verify 用，报告里显示的工程名
-  --help            显示本帮助
+  --out <目录>           导出与报告目录，默认 ./.fabgate-out
+  --json                 以 JSON 输出完整结果
+  --keep-open            核验结束后不关闭编辑器会话
+  --no-headless          打开可见窗口（默认隐藏渲染）
+  --bom <文件列表>       verify 用，逗号分隔的 BOM 文件
+  --pnp <文件列表>       verify 用，逗号分隔的坐标文件
+  --netlist <文件>       verify 用，逗号分隔的网表 JSON 文件（缺省时 V1/V6 记为跳过）
+  --outline <文件>       verify 用，板框几何 JSON（用于 V5 板外坐标检查）
+  --components <文件>    verify 用，PCB 元件清单 JSON（UUID→封装名称映射，用于 V2 网表侧）
+  --rules <文件>         verify 用，角度规则 JSON（[{name,pattern,allowed}]）
+  --edge-margin <mm>     板框外扩余量（mm），默认 0
+  --strict               有检查被跳过（INCOMPLETE）也以退出码 1 结束
+  --name <名称>          verify 用，报告里显示的工程名
+  --help                 显示本帮助
 
 退出码:
-  0  三件套自洽
-  1  发现错误
+  0  三件套自洽（或未开 --strict 时仅含跳过项）
+  1  发现错误（或 --strict 下有检查被跳过）
   2  运行失败
 `;
 
@@ -44,7 +50,12 @@ function parseArgs(argv) {
     bom: [],
     pnp: [],
     netlist: [],
-    name: null
+    name: null,
+    outline: null,
+    components: null,
+    rules: null,
+    edgeMargin: 0,
+    strict: false
   };
   const rest = argv.slice(2);
   for (let i = 0; i < rest.length; i++) {
@@ -53,10 +64,15 @@ function parseArgs(argv) {
     if (a === '--json') { opts.json = true; continue; }
     if (a === '--keep-open') { opts.keepOpen = true; continue; }
     if (a === '--no-headless') { opts.headless = false; continue; }
+    if (a === '--strict') { opts.strict = true; continue; }
     if (a === '--out') { opts.out = rest[++i]; continue; }
     if (a === '--bom') { opts.bom = splitList(rest[++i]); continue; }
     if (a === '--pnp') { opts.pnp = splitList(rest[++i]); continue; }
     if (a === '--netlist') { opts.netlist = splitList(rest[++i]); continue; }
+    if (a === '--outline') { opts.outline = rest[++i]; continue; }
+    if (a === '--components') { opts.components = rest[++i]; continue; }
+    if (a === '--rules') { opts.rules = rest[++i]; continue; }
+    if (a === '--edge-margin') { opts.edgeMargin = Number(rest[++i]) || 0; continue; }
     if (a === '--name') { opts.name = rest[++i]; continue; }
     if (!opts.command) { opts.command = a; continue; }
     if (!opts.project) { opts.project = a; continue; }
@@ -131,7 +147,17 @@ function emit(result, model, meta, opts) {
   } else {
     process.stdout.write(formatReport(result, meta));
   }
-  process.exit(result.summary.ERROR > 0 ? 1 : 0);
+  if (result.summary.ERROR > 0) { process.exit(1); }
+  if (opts.strict && (result.summary.SKIPPED || 0) > 0) { process.exit(1); }
+  process.exit(0);
+}
+
+function readJsonFileOrFail(file, loader, label) {
+  try {
+    return loader(file);
+  } catch (e) {
+    fail(`${label}读取失败（${file}）：${e.message}`);
+  }
 }
 
 function runVerify(opts) {
@@ -147,8 +173,17 @@ function runVerify(opts) {
   const bom = loadBom(opts.bom);
   const pnp = loadPnp(opts.pnp);
   const netlist = loadNetlist(netlistTexts);
-  const model = { bom, pnp, netlist };
-  const result = runChecks(model);
+  const outlines = opts.outline ? readJsonFileOrFail(opts.outline, loadOutlineFile, '板框文件') : [];
+  const pcbComponents = opts.components ? readJsonFileOrFail(opts.components, loadPcbComponentsFile, '元件清单') : [];
+  const rules = opts.rules ? readJsonFileOrFail(opts.rules, loadAngleRulesFile, '角度规则') : null;
+  const model = {
+    bom, pnp, netlist,
+    outlines,
+    pcbComponents,
+    rules: rules || undefined,
+    edgeMarginMm: opts.edgeMargin
+  };
+  const result = runChecks(model, { edgeMarginMm: opts.edgeMargin });
 
   emit(result, model, {
     projectName: opts.name || '离线校验',
@@ -227,19 +262,34 @@ function runCheck(opts) {
   const bom = loadBom(bomFiles);
   const pnp = loadPnp(pnpFiles);
   const netlist = loadNetlist(netlistTexts);
-  const model = { bom, pnp, netlist };
-  const result = runChecks(model);
+
+  const outlines = Array.isArray(collected.outlines) ? collected.outlines : [];
+  const pcbComponents = Array.isArray(collected.components) ? collected.components : [];
+  let extraWarnings = [];
+  if (outlines.length > 0) {
+    fs.writeFileSync(path.join(outDir, 'outline.json'), JSON.stringify(outlines, null, 2), 'utf8');
+  } else {
+    extraWarnings.push('未能从编辑器采集板框几何（layer 11），V5 将记为跳过');
+  }
+  if (pcbComponents.length > 0) {
+    fs.writeFileSync(path.join(outDir, 'pcb_components.json'), JSON.stringify(pcbComponents, null, 2), 'utf8');
+  } else {
+    extraWarnings.push('未能从编辑器采集 PCB 元件清单，V2 网表侧将记为跳过');
+  }
+
+  const model = { bom, pnp, netlist, outlines, pcbComponents };
+  const result = runChecks(model, { edgeMarginMm: opts.edgeMargin });
 
   emit(result, model, {
     projectName: collected.projectName,
     bomFiles,
     pnpFiles,
     netPages: netlistTexts.map((n) => n.page),
-    warnings: [...bom.warnings, ...pnp.warnings, ...netlist.warnings, ...(collected.errors || [])]
+    warnings: [...bom.warnings, ...pnp.warnings, ...netlist.warnings, ...(collected.errors || []), ...extraWarnings]
   }, opts);
 }
 
-function main() {
+async function main() {
   const opts = parseArgs(process.argv);
   if (opts.command === 'help') {
     process.stdout.write(HELP);
@@ -251,7 +301,14 @@ function main() {
   }
   if (opts.command === 'check') { runCheck(opts); return; }
   if (opts.command === 'verify') { runVerify(opts); return; }
+  if (opts.command === 'mcp') {
+    const mcp = await import('./mcp.mjs');
+    mcp.startMcp();
+    return;
+  }
   fail(`未知命令 ${opts.command}`);
 }
 
-main();
+main().catch((e) => {
+  fail(String(e && e.message ? e.message : e));
+});

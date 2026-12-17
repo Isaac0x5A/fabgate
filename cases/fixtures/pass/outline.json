@@ -1,0 +1,9 @@
+{
+  "pcb": "PCB3_1",
+  "units": "mm",
+  "minX": 1.524,
+  "minY": 5.08,
+  "maxX": 62.484,
+  "maxY": 45.72,
+  "source": "layer11 polyline"
+}

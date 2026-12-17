@@ -145,3 +145,68 @@ export function loadNetlist(texts) {
   }
   return { components, warnings };
 }
+
+// lceda-pro 内部 PCB 坐标 1 单位 = 1 mil = 0.0254 mm；PnP 导出的 Mid X/Y 为同原点毫米值。
+export const MIL_TO_MM = 0.0254;
+
+export function normalizeOutline(raw) {
+  if (!raw || typeof raw !== 'object') { return null; }
+  const o = Array.isArray(raw) ? raw[0] : raw;
+  if (!o || typeof o !== 'object') { return null; }
+  const scale = o.units === 'mil' ? MIL_TO_MM : 1;
+  let minX, minY, maxX, maxY;
+  if (Number.isFinite(o.minX) && Number.isFinite(o.minY) && Number.isFinite(o.maxX) && Number.isFinite(o.maxY)) {
+    minX = o.minX; minY = o.minY; maxX = o.maxX; maxY = o.maxY;
+  } else if (Number.isFinite(o.x) && Number.isFinite(o.y) && Number.isFinite(o.width) && Number.isFinite(o.height)) {
+    minX = o.x; minY = o.y; maxX = o.x + o.width; maxY = o.y + o.height;
+  } else if (Number.isFinite(o.x0) && Number.isFinite(o.y0) && Number.isFinite(o.x1) && Number.isFinite(o.y1)) {
+    minX = o.x0; minY = o.y0; maxX = o.x1; maxY = o.y1;
+  } else {
+    return null;
+  }
+  if (minX > maxX) { const t = minX; minX = maxX; maxX = t; }
+  if (minY > maxY) { const t = minY; minY = maxY; maxY = t; }
+  return {
+    minX: minX * scale, minY: minY * scale, maxX: maxX * scale, maxY: maxY * scale,
+    units: 'mm', pcb: o.pcb || null, source: o.source || null
+  };
+}
+
+export function normalizeOutlines(raw) {
+  if (!raw) { return []; }
+  const list = Array.isArray(raw) ? raw : [raw];
+  return list.map(normalizeOutline).filter(Boolean);
+}
+
+export function loadOutlineFile(file) {
+  return normalizeOutlines(JSON.parse(readTextFile(file)));
+}
+
+export function normalizePcbComponents(raw) {
+  const list = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.components) ? raw.components : []);
+  return list.map((c) => ({
+    designator: c.designator || c.d || '',
+    footprint: c.footprint || '',
+    footprintUuid: c.footprintUuid || '',
+    layer: c.layer || '',
+    x: Number.isFinite(Number(c.x)) ? Number(c.x) : NaN,
+    y: Number.isFinite(Number(c.y)) ? Number(c.y) : NaN
+  })).filter((c) => c.designator);
+}
+
+export function loadPcbComponentsFile(file) {
+  return normalizePcbComponents(JSON.parse(readTextFile(file)));
+}
+
+export function loadAngleRulesFile(file) {
+  const raw = JSON.parse(readTextFile(file));
+  const list = Array.isArray(raw) ? raw : (raw && Array.isArray(raw.rules) ? raw.rules : null);
+  if (!list) { throw new Error('规则文件需要是数组，或 {"rules": [...]}'); }
+  return list.map((r, i) => {
+    if (!r || typeof r.pattern !== 'string' || !Array.isArray(r.allowed)) {
+      throw new Error(`规则 #${i + 1} 缺少 pattern 或 allowed`);
+    }
+    new RegExp(r.pattern, 'i'); // 提前校验正则可编译
+    return { name: String(r.name || `规则${i + 1}`), pattern: r.pattern, allowed: r.allowed.map(Number) };
+  });
+}

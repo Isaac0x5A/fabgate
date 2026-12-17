@@ -59,3 +59,39 @@
 
 处理方式：退出该加速工具，将上述真实 IP 写入 hosts 首位，DNS 刷新后恢复。若该工具开机自启，每次启动后都会重新破坏 hosts，需要在工具内关闭 GitHub 加速项。
 
+
+## 2026-12-17
+
+### 演示视频（12-16 至 12-17 凌晨）
+
+- 完成 20 页演示脚本与成片：`demo/compositions/s01..s20.html`、`demo/slides.json`、`demo/hf/assets/audio/say-01..05.srt`（带话题 `#嘉立创EDA AI生态热身赛`），实拍素材 `demo/hf/assets/video/live.mp4`。
+- 渲染成片在 `demo/hf/renders/hf_*.mp4`（约 50MB/条，未入库）。
+
+### 比赛评审视角的缺口盘点（对照 README 目标验收表）
+
+- V5 板外坐标：只有 `INFO 未实现`，采集器也不抓板框 → 补。
+- V2 网表侧封装：`checkFootprints` 只比 BOM↔坐标，`netlist.footprintUuid` 解析后从未使用 → 补。
+- `verify` 不带 `--netlist` 实测误报 28 个 V1 错误（退出码 1）→ 补。
+- BOM `Quantity` 列解析但从不校验 → 补。
+- 案例断言过宽（`V6 || V3 || V1`）→ 收紧并扩案例。
+- 无 CI、无 LICENSE、`package.json` 无 `test` script；工作树 234 项未提交。
+
+### v0.2.0 落地（本轮）
+
+- **采集器**（`src/collector.js`）：
+  - 新增 `readBoardOutlineBounds()`（async）：读 layer 11 的 polyline/line/arc → 外接矩形（内部坐标 × 0.0254 = mm，与 PnP 同原点同向，已用 555 工程实测 28 个位号逐位吻合）。
+  - 新增 `eda.pcb_PrimitiveComponent.getAll()` 采集：位号 / 封装名 / 封装 UUID / 层 / 坐标 mm / 角度 → `report.components`。
+  - 实测（headless 存活会话）：4 BOM / 4 PnP / 4 网表 / 2 板框（PCB3 50×30、PCB3_1 60.96×40.64）/ 56 元件，0 错误。
+- **解析**（`src/parse.mjs`）：`normalizeOutline(s)`、`loadOutlineFile`、`normalizePcbComponents`、`loadPcbComponentsFile`、`loadAngleRulesFile`、`MIL_TO_MM`。
+- **核验**（`src/checks.mjs`）：新增 `SKIPPED` 严重级与 `verdictOf()`；V1 无网表时做 BOM↔坐标双向差 + V1/V6 跳过；V2 网表侧 UUID→名称比对（`pcb_components.json`）；V3 增加 BOM 行内 Quantity 自洽；V5 板外坐标（多板框并集 + `edgeMarginMm`）；V4 规则可外部传入。
+- **报告**（`src/report.mjs`）：`schemaVersion 1.1`、`toolVersion 0.2.0`、`generatedAt`、`verdict`（PASS/FAIL/INCOMPLETE）、`counts`、`SKIPPED` 图标与结论文案。退出码：错误→1；`--strict` 且有跳过→1。
+- **CLI**（`src/cli.mjs`）：`--outline/--components/--rules/--edge-margin/--strict`；`fabgate mcp` 子命令。
+- **MCP**（`src/mcp.mjs`）：stdio NDJSON JSON-RPC，`initialize`（协议 2025-06-18/2025-03-26/2024-11-05）、`tools/list`、`tools/call` → `fabgate_verify`（返回中文报告 + structuredContent）。已用管道实测 initialize / tools/list / tools/call。
+- **测试**（`cases/run.mjs`）：重写为 10 个场景、精确断言错误/警告/跳过检查集合与 verdict；夹具更新为当前真实导出（`pnp.csv` 28 行、`outline.json`、`pcb_components.json`）。
+- **工程化**：`.github/workflows/test.yml`（npm test + verify 冒烟 + 无网表 INCOMPLETE 用例）、`LICENSE`（MIT）、`package.json` version 0.2.0 + `test` script。
+- **实测记录**：
+  - `verify` 全量快照：0 错 0 警，V1–V5 全部通过，`verdict=PASS`。
+  - `verify` 不给网表：0 错误，跳过 V1/V2/V6，`verdict=INCOMPLETE`（不再误报 28 个错误）。
+  - `check` 对 555 工程副本：0 错 2 警（空图页/空板提示 + D2 角度 270° LED 可疑），V2 网表侧比对 28 个位号。
+  - 发现：GUI 已打开同一工程时，CLI 新 headless 会话 `waitForDocumentReady` 返回 false（图页/PCB 未就绪）；关闭 GUI 占用或对工程副本跑即可，已写入 README 前提 4。
+- **未做**：多 Board 工程按板分组（当前多板合并、板框按并集）；多厂商模型兼容性验证表；README 演示视频链接待发布后补。
